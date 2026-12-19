@@ -34,14 +34,17 @@ jobs:
       - name: Instalar lftp
         run: sudo apt-get update && sudo apt-get install -y lftp
 
-      - name: Subir a IONOS por SFTP (solo cambios)
+      - name: Subir al servidor Hestia por SFTP con clave (solo cambios)
         env:
           HOST: ${{ secrets.SFTP_HOST }}
           USER: ${{ secrets.SFTP_USER }}
-          PASS: ${{ secrets.SFTP_PASSWORD }}
+          KEY: ${{ secrets.SFTP_KEY }}
           RUTA: ${{ secrets.SFTP_PATH }}
         run: |
-          lftp -e "set sftp:auto-confirm yes; set net:max-retries 3; mirror -R --verbose --exclude-glob .git* web/ ${RUTA:-/}; bye" -u "$USER","$PASS" sftp://$HOST
+          install -m 600 /dev/null "$RUNNER_TEMP/deploy_key"
+          printf '%s\n' "$KEY" > "$RUNNER_TEMP/deploy_key"
+          lftp -e "set sftp:connect-program 'ssh -a -x -i $RUNNER_TEMP/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new'; set net:max-retries 3; mirror -R --verbose --exclude-glob .git* web/ ${RUTA:-/}; bye" -u "$USER," sftp://$HOST
+          rm -f "$RUNNER_TEMP/deploy_key"
 
       - name: Avisar a IndexNow (Bing, Yandex...) de las paginas nuevas o modificadas
         env:
