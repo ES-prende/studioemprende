@@ -27,18 +27,18 @@ CONTRATALUX = {
     "titulo": "Caso ContrataLux: marca, web, SEO y CRM a medida",
     "h1": "ContrataLux: de una idea a un software con marca, web indexada y redes en marcha",
     "meta": "Caso real: marca, web con 251 URLs leídas por Google y Bing, redes, dominio, correo y CRM a medida para ContrataLux, software de asesorías energéticas.",
-    "resumen": "ContrataLux es un programa de gestión para asesorías energéticas que venden luz, gas, fibra, alarmas y CAEs. Le hicimos todo el lanzamiento digital: identidad de marca, dominio, hosting y correos profesionales, una web con 251 URLs en 10 sitemaps por sección dada de alta en Google Search Console y Bing Webmaster Tools, perfiles de empresa en Facebook, Instagram y LinkedIn con contenido automatizado, y el propio CRM a medida.",
+    "resumen": "ContrataLux es un programa de gestión para asesorías energéticas que venden luz, gas, fibra, alarmas y CAEs. Les permite tener cada contrato localizado, saber qué comisión corresponde a cada comercial y enseñar al cliente cuánto puede ahorrar. En Studio Emprende creamos el programa, la marca, una web de 251 páginas preparada para Google y Bing, y sus redes sociales.",
     "fecha": "2026-10-24",
 }
 
 SERVICIOS = [  # (qué hicimos, detalle, enlace a nuestro servicio)
-    ("Identidad de marca", "Nombre visual, logotipo horizontal y vertical, icono de app en claro y oscuro, favicon y paleta: un sol naranja que sale sobre dos líneas, turquesa y azul, sobre fondo noche.", "precios.html"),
-    ("Dominio, hosting y correos", "Dominio contratalux.com y hosting a nombre del cliente, con correos profesionales en su propio dominio desde el primer día.", "servicios/departamento-tecnologico/dominios-y-renovaciones.html"),
-    ("Web con SEO por secciones", "Una web de 251 URLs: funciones, integraciones con comercializadoras, calculadoras, soluciones por tipo de cliente, zonas, suministros, recursos y comparativas, cada sección con su sitemap.", "servicios/webs/web-corporativa-con-seo.html"),
-    ("Indexación en Google y Bing", "Alta en Google Search Console y Bing Webmaster Tools con el índice de sitemaps. Los dos buscadores lo leyeron sin errores y descubrieron las 251 URLs.", "servicios/presencia-digital/seo-programatico.html"),
-    ("Redes sociales", "Creación, optimización y configuración de la página de empresa en Facebook (con su portafolio), Instagram y LinkedIn, con la misma imagen de marca.", "servicios/presencia-digital/automatizacion-de-redes-sociales.html"),
-    ("Contenido y automatización", "Reels y carruseles con la marca y un calendario de publicación automatizado, para que las redes trabajen sin depender de que alguien se acuerde de publicar.", "servicios/presencia-digital/videos-y-anuncios-con-ia.html"),
-    ("Programa de gestión personalizado", "El CRM de ContrataLux: contratos, comisiones, retrocomisiones, liquidaciones, calculadora de ahorro, mercado energético, equipo y permisos, con la IA empresarial integrada.", "servicios/software-especializado/index.html"),
+    ("Identidad de marca", "Una imagen seria y reconocible desde el primer día, la misma en la web, el programa y las redes.", "precios.html"),
+    ("Dominio, hosting y correos", "Todo a nombre del cliente, para que nunca dependa de un proveedor, y correos con su propia marca que dan confianza.", "servicios/departamento-tecnologico/dominios-y-renovaciones.html"),
+    ("Web con SEO por secciones", "Una página para cada duda que tiene una asesoría antes de decidirse. Así puede llegar por muchas búsquedas distintas, no solo por el nombre.", "servicios/webs/web-corporativa-con-seo.html"),
+    ("Indexación en Google y Bing", "La web no se queda escondida: Google y Bing leyeron sus 251 páginas sin errores y se puede ver cuáles funcionan.", "servicios/presencia-digital/seo-programatico.html"),
+    ("Redes sociales", "Presencia cuidada en Facebook, Instagram y LinkedIn, para que quien compare encuentre una empresa activa.", "servicios/presencia-digital/automatizacion-de-redes-sociales.html"),
+    ("Contenido y automatización", "Las publicaciones salen solas según el calendario, sin depender de que alguien se acuerde de publicar.", "servicios/presencia-digital/videos-y-anuncios-con-ia.html"),
+    ("Programa de gestión personalizado", "Contratos, comisiones y equipo en un solo sitio, para dedicar menos tiempo al papeleo y más a vender.", "servicios/software-especializado/index.html"),
 ]
 
 PASOS = ["Marca", "Dominio y correo", "Web", "Google y Bing", "Redes", "Contenido", "CRM"]
@@ -82,7 +82,7 @@ def html_caso(c, r, migas_html, faq_html, cta_html):
         '<figure class="cr-fig"><img src="%s%s" alt="%s" width="1280" height="720" loading="lazy" decoding="async"><figcaption>%s</figcaption></figure>' % (m, f, a, p)
         for f, a, p in CAPTURAS)
     return """<section class="page-hero"><div class="w">{migas}<p class="kicker">Caso de éxito · {sector}</p><h1>{h1}</h1>
-<p class="lead">Un lanzamiento digital completo, hecho de principio a fin por Studio Emprende: marca, dominio y correo, web con SEO, Google y Bing, redes con contenido automatizado y un programa de gestión a medida.</p>
+<p class="lead">Las asesorías energéticas pierden horas entre hojas de Excel, mensajes de WhatsApp y comisiones calculadas a mano. Creamos un programa para ponerle orden, y la marca y la web para darlo a conocer.</p>
 <div class="cr-cliente"><img src="{m}contratalux-logo.svg" alt="Logotipo de ContrataLux, software para asesorías energéticas" width="310" height="100"><a href="{web}" target="_blank" rel="noopener">contratalux.com ↗</a></div><p class="cr-nota">Proyecto desarrollado para una empresa del mismo grupo.</p></div></section>
 
 <section class="sec" style="padding-bottom:0"><div class="w"><div class="respuesta"><p class="kicker" style="margin:0 0 6px">Resumen</p><p style="margin:0">{resumen}</p></div></div></section>
@@ -124,15 +124,15 @@ def html_caso(c, r, migas_html, faq_html, cta_html):
 <p>Cada sección tiene su propio sitemap colgando de un índice. Enviamos ese índice a <strong>Bing Webmaster Tools el 15 de octubre de 2026</strong> y a <strong>Google Search Console el 16 de octubre</strong>. A 24 de octubre, los dos buscadores lo han leído con estado «Correcto», sin errores ni advertencias, y han descubierto las 251 URLs. Al estar separado por secciones, se ve qué parte de la web entra en el índice y cuál necesita más trabajo.</p>
 <p>Es la misma forma de trabajar que aplicamos en nuestras <a href="{r}servicios/webs/web-corporativa-con-seo.html">webs corporativas con SEO</a> y en el <a href="{r}servicios/presencia-digital/seo-programatico.html">SEO programático</a>.</p></div></section>
 
-<section class="sec"><div class="w"><div class="cab"><p class="kicker">Programa de gestión</p><h2>Un CRM hecho para cómo trabaja una asesoría energética</h2></div>
-<p>El corazón del proyecto es el propio software. Partimos de la base modular de nuestro <a href="{r}servicios/software-de-gestion/index.html">programa de gestión</a> y lo convertimos en un CRM sectorial:</p>
+<section class="sec"><div class="w"><div class="cab"><p class="kicker">Programa de gestión</p><h2>Menos papeleo y más tiempo para vender</h2></div>
+<p>Partimos de nuestro <a href="{r}servicios/software-de-gestion/index.html">programa de gestión</a> y lo adaptamos a los problemas del día a día de una asesoría energética:</p>
 <ul class="lista" style="margin:14px 0 18px">
-<li>Contratos de luz, gas, dual, fibra, alarmas y CAEs en una tabla en tiempo real, con Kanban, calendario y cronología de cada contrato.</li>
-<li>Comisiones por contrato: bruta, neta para la empresa y repartida entre comerciales, con los <a href="{r}servicios/software-de-gestion/comerciales-y-comisiones.html">comerciales y comisiones</a> calculados solos.</li>
-<li>Días de retrocomisión pendientes en cada contrato, para saber qué baja costaría dinero.</li>
-<li>Calculadora de ahorro y comparador de tarifas para enseñar al cliente cuánto ahorra.</li>
-<li>Usuarios con permisos, doble factor de acceso y revisión de cada contrato antes de enviarlo a la comercializadora.</li>
-<li><a href="{r}servicios/pix/index.html">IA empresarial</a>, el agente de IA, dentro del programa para consultar y automatizar en lenguaje normal.</li>
+<li><strong>«No sé en qué punto está este contrato.»</strong> Todos están en un solo sitio, con su estado, sus fechas y su historial.</li>
+<li><strong>«Cada mes discutimos por las comisiones.»</strong> Las <a href="{r}servicios/software-de-gestion/comerciales-y-comisiones.html">comisiones de cada comercial</a> se calculan solas y se ve cuánto queda para la empresa.</li>
+<li><strong>«Una baja nos hace devolver dinero.»</strong> Cada contrato muestra los días que faltan para que la comisión deje de estar en riesgo.</li>
+<li><strong>«El cliente no ve por qué cambiarse.»</strong> La calculadora le enseña cuánto puede ahorrar con cada tarifa.</li>
+<li><strong>«Nos devuelven contratos por errores.»</strong> Cada contrato se revisa antes de enviarlo, y cada persona accede solo a lo que le corresponde.</li>
+<li><strong>«Tardo mucho en encontrar un dato.»</strong> Se lo preguntas a la <a href="{r}servicios/pix/index.html">IA empresarial</a> con tus propias palabras, sin salir del programa.</li>
 </ul>
 <figure class="cr-video"><video controls muted playsinline preload="none" poster="{m}{vposter}" width="1280" height="720"><source src="{m}{varchivo}" type="video/mp4"></video><figcaption>{vdesc}</figcaption></figure>
 <div class="cr-galeria">{capturas}</div></div></section>
@@ -179,17 +179,13 @@ def html_hub(r, migas_html, casos, cta_html):
     tarjetas = "".join(
         '<a class="tarjeta" href="%scasos/%s.html"><img src="%s%scontratalux-panel.webp" alt="Panel del CRM de %s" width="1280" height="720" loading="lazy" style="border-radius:10px"><span class="etiqueta">%s</span><h3>%s</h3><p>%s</p><span class="mas">Leer el caso →</span></a>'
         % (r, c["slug"], r, MEDIA, c["nombre"], c["sector"], c["titulo"].replace("Caso ", ""), c["meta"]) for c in casos)
-    return """<section class="page-hero"><div class="w">{migas}<p class="kicker">Casos de éxito</p><h1>Casos de éxito: proyectos reales de software, web y SEO</h1>
-<p class="lead">Proyectos que hemos hecho de principio a fin, contados con lo que se hizo, en qué orden y qué datos podemos enseñar. Sin cifras infladas: lo que no se puede medir, no lo contamos.</p></div></section>
+    return """<section class="page-hero"><div class="w">{migas}<p class="kicker">Portafolio</p><h1>Portafolio: proyectos reales de software, web y SEO</h1>
+<p class="lead">Detrás de cada proyecto había un problema: horas perdidas, ventas que se escapan o un negocio que nadie encuentra. Mira cómo lo resolvimos.</p></div></section>
 <section class="sec"><div class="w"><div class="rejilla">{tarjetas}</div></div></section>
-<section class="sec"><div class="w"><div class="cab"><p class="kicker">Por qué los publicamos</p><h2>Casos de éxito con datos que se pueden comprobar</h2></div>
-<p>Cuando eliges a quién encargar tu web, tu programa de gestión o tu agente de IA, lo que más ayuda es ver un proyecto parecido terminado: qué había al principio, qué se hizo, en qué orden y qué resultado se puede medir. Por eso cada caso incluye capturas del producto con datos de demostración, enlaces a la web real del proyecto y, cuando existen, las cifras de Google Search Console o Bing Webmaster Tools.</p>
-<p>El primer caso es <a href="contratalux.html">ContrataLux</a>, un software para asesorías energéticas al que hicimos todo el lanzamiento: identidad de marca, dominio y correo, una web de 251 URLs leída sin errores por Google y Bing, perfiles en redes con contenido automatizado y un CRM a medida para gestionar contratos y comisiones. Es un buen ejemplo de lo que incluye un <a href="../precios.html">pack completo</a> cuando se hace con un único interlocutor.</p>
-<p>Si tu proyecto se parece a alguno de estos, en el <a href="../contacto.html#diagnostico">diagnóstico gratuito</a> te decimos qué piezas necesitas y en qué orden.</p></div></section>
-<section class="sec sec-suave"><div class="w"><div class="cab"><p class="kicker">Cómo los contamos</p><h2>Qué encontrarás en cada caso</h2></div><div class="rejilla">
-<div class="tarjeta"><h3>El punto de partida</h3><p>Qué tenía el negocio y qué le faltaba antes de empezar.</p></div>
-<div class="tarjeta"><h3>Lo que hicimos y en qué orden</h3><p>Cada servicio, enlazado a su página, para que veas qué incluye.</p></div>
-<div class="tarjeta"><h3>Capturas y datos comprobables</h3><p>Pantallas del producto con datos de demostración y cifras de Search Console o Bing cuando las hay.</p></div>
+<section class="sec sec-suave"><div class="w"><div class="cab"><p class="kicker">Tu empresa</p><h2>¿Te pasa algo de esto?</h2></div><div class="rejilla">
+<div class="tarjeta"><h3>Pierdes horas buscando datos</h3><p>Reunimos clientes, contratos y avisos en un solo sitio, para que encuentres lo que necesitas sin preguntar a nadie.</p></div>
+<div class="tarjeta"><h3>Se te escapan ventas y cobros</h3><p>Ves qué está pendiente y qué vence, para que puedas actuar antes de perder al cliente.</p></div>
+<div class="tarjeta"><h3>Nadie te encuentra en internet</h3><p>Creamos tu marca y una web preparada para Google, para que te conozcan quienes ya buscan lo que ofreces.</p></div>
 </div></div></section>
 {cta}""".format(migas=migas_html, tarjetas=tarjetas, cta=cta_html)
 

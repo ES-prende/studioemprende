@@ -2,6 +2,7 @@
 Aquí vuelven el pie completo, el aviso de cookies, la medición, el WhatsApp flotante y los formularios que envían."""
 import re,os,glob,json,hashlib,shutil,html
 from bs4 import BeautifulSoup as BS
+import portafolio
 AQUI=os.path.dirname(os.path.abspath(__file__)); BASE='/assets/rediseno/'
 CSS='''
 .saltar{position:absolute;left:-9999px}.saltar:focus{left:16px;top:16px;z-index:99;background:#FFFFFF;color:var(--burdeos);padding:10px 16px;border-radius:10px}
@@ -84,6 +85,7 @@ def todo(D,OUT,R,SUST,TITULOS,falta,SUELTOS):
             t1=re.search(r'<title>(.*?)</title>',head).group(1); head=head.replace(t1,t2)
         head=re.sub(r'<link rel="stylesheet"[^>]*>','',head); head=re.sub(r'<link rel="preload" href="/assets/fonts/marcellus[^>]*>','',head)
         if u in('/casos/','/casos/contratalux'): est+='<link rel="stylesheet" href="/assets/css/casos.css"><style>:root{--ocre:#70303D;--borde:#E6D3D7}.cont:has(> .cifra){display:flex;flex-wrap:wrap;gap:28px 64px;max-width:none}.cifra{max-width:220px}.cr-icono{margin-top:20px}.cr-ruta + p{margin-top:24px}</style>'
+        n,mas=portafolio.aplicar(u,n); est+=mas
         # piezas de la página original
         def pieza(p,q=cola):
             m=re.search(p,q,re.S); assert m,(u,p); return m.group(0)

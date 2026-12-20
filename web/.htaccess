@@ -26,6 +26,9 @@ RewriteRule ^(casos|temas|blog|guias|servicios|servicios/agentes\-de\-ia|servici
 # Sitemaps antiguos (hoy hay uno por familia de servicio): al indice
 RewriteRule ^sitemap-(funciones|servicios)\.xml$ https://studioemprende.com/sitemap.xml [R=301,L]
 
+# Direccion corta del portafolio
+RewriteRule ^portafolio/?$ https://studioemprende.com/casos/ [R=301,L]
+
 # http o www -> https sin www en UN solo salto (quitando tambien la barra final o el .html)
 RewriteCond %{HTTPS} off [OR]
 RewriteCond %{HTTP_HOST} ^www\. [NC]

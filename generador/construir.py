@@ -128,7 +128,7 @@ def pie(r):
     return """<footer class="pie"><div class="w">
 <div class="pie-top"><div class="pie-marca"><img src="{r}assets/img/logo-horizontal-blanco.svg" alt="Studio Emprende" width="200" height="56"><p>Te ayudamos a montar tu negocio, crear tu agencia o llevar tu app o tu software a producción. 100 % online, para toda España.</p></div>
 <div class="pie-cols"><div><b>Qué hacemos</b><a href="{r}monta-tu-negocio.html">Monta tu negocio</a><a href="{r}crea-tu-agencia.html">Crea tu agencia</a><a href="{r}ya-tengo-mi-app.html">Llevamos tu app a producción</a><a href="{r}ya-tengo-mi-software.html">Llevamos tu software a producción</a><a href="{r}servicios/formacion-ia.html">Formación en IA</a><a href="{r}servicios/index.html">Todos los servicios</a></div><div><b>Productos</b>{prod}<a href="{r}servicios/pix/index.html">IA empresarial</a><a href="{r}servicios/webs.html">Webs</a></div><div><b>Para quién</b>{quien}</div>
-<div><b>Recursos</b><a href="{r}guias/index.html">Guías para emprender</a><a href="{r}blog/index.html">Blog</a><a href="{r}temas/index.html">Temas</a><a href="{r}casos/index.html">Casos de éxito</a><a href="{r}normativas.html">Normativas</a><a href="{r}sectores.html">Sectores</a><a href="{r}precios.html">Cuánto cuesta</a><a href="{r}mapa-web.html">Mapa de la web</a></div>
+<div><b>Recursos</b><a href="{r}guias/index.html">Guías para emprender</a><a href="{r}blog/index.html">Blog</a><a href="{r}temas/index.html">Temas</a><a href="{r}casos/index.html">Portafolio</a><a href="{r}normativas.html">Normativas</a><a href="{r}sectores.html">Sectores</a><a href="{r}precios.html">Cuánto cuesta</a><a href="{r}mapa-web.html">Mapa de la web</a></div>
 <div><b>Empresa</b><a href="{r}sobre-nosotros.html">Sobre nosotros</a><a href="{r}partners.html">Hazte partner</a><a href="{r}contacto.html">Contacto</a><a href="{r}contacto.html#diagnostico">Diagnóstico gratis</a></div><div><b>Contacto</b><a href="https://api.whatsapp.com/send/?phone=34601869668&type=phone_number&app_absent=0" target="_blank" rel="noopener">WhatsApp 601 86 96 68</a><a href="mailto:info@studioemprende.com">info@studioemprende.com</a><span style="display:block;margin-top:8px">Calle Betis 3, 41449 Alcolea del Río (Sevilla)</span></div></div></div>
 <div class="pie-base"><span>© 2026 Studio Emprende · INTELIGENCIA SEVILLA SL · NIF B88763818 · Página actualizada el <!--FECHA_ACT--></span><span><a href="{r}aviso-legal.html">Aviso legal</a> · <a href="{r}privacidad.html">Privacidad</a> · <a href="{r}cookies.html">Cookies</a> · <a href="#" data-abrir-cookies>Configurar cookies</a></span></div>
 </div></footer>
@@ -844,10 +844,10 @@ for _L in LD.LANDINGS:
 # ---------- CASOS DE ÉXITO (/casos/) ----------
 open(OUT + "/assets/js/casos.js", "w").write(open(os.path.join(AQUI, "casos.js")).read())
 _CL = CS.CONTRATALUX
-pagina("casos/index.html", "Casos de éxito de software, webs y SEO · Studio Emprende", "Casos reales de Studio Emprende: qué hicimos, en qué orden y con qué datos. Marca, web con SEO, indexación, redes y programas de gestión a medida.",
-       CS.html_hub("../", migas("../", ("Casos de éxito", None)), [_CL], cta("../")), css="casos.css", og=DOM + "/" + CS.MEDIA + "contratalux-og.jpg")
+pagina("casos/index.html", "Portafolio de software, webs y SEO · Studio Emprende", "Portafolio de Studio Emprende con proyectos reales: qué hicimos, en qué orden y con qué datos. Marca, web con SEO, indexación, redes y programas de gestión a medida.",
+       CS.html_hub("../", migas("../", ("Portafolio", None)), [_CL], cta("../")), css="casos.css", og=DOM + "/" + CS.MEDIA + "contratalux-og.jpg")
 pagina("casos/%s.html" % _CL["slug"], _CL["titulo"], _CL["meta"],
-       CS.html_caso(_CL, "../", migas("../", ("Casos de éxito", "index.html"), (_CL["nombre"], None)), _faq_html(CS.FAQS), cta("../")),
+       CS.html_caso(_CL, "../", migas("../", ("Portafolio", "index.html"), (_CL["nombre"], None)), _faq_html(CS.FAQS), cta("../")),
        ld_extra=CS.ld_caso(_CL, DOM), tipo="article", faqs=CS.FAQS, css="casos.css", og=DOM + "/" + CS.MEDIA + "contratalux-og.jpg",
        extra_pagina={"mainEntity": {"@id": DOM + "/casos/%s#caso" % _CL["slug"]}, "datePublished": _CL["fecha"]})
 
@@ -1128,6 +1128,9 @@ RewriteRule ^servicios/webs/webs-multidioma-para-espana-y-latinoamerica(\\.html)
 """ + "".join("RewriteRule ^%s(\\.html)?/?$ https://studioemprende.com/%s [R=301,L]\n" % (_o[:-5], _n) for _o, _n in RETIRADAS.items()) + """
 # Sitemaps antiguos (hoy hay uno por familia de servicio): al indice
 RewriteRule ^sitemap-(funciones|servicios)\\.xml$ https://studioemprende.com/sitemap.xml [R=301,L]
+
+# Direccion corta del portafolio
+RewriteRule ^portafolio/?$ https://studioemprende.com/casos/ [R=301,L]
 
 # http o www -> https sin www en UN solo salto (quitando tambien la barra final o el .html)
 RewriteCond %{HTTPS} off [OR]
