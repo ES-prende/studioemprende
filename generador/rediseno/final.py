@@ -124,8 +124,9 @@ def todo(D,OUT,R,SUST,TITULOS,falta,SUELTOS):
         coo=pieza(r'<div class="cookies" id="cookies".*?</div>\s*</div>\s*<script>.*?</script>'); wa=pieza(r'<a class="wa-flot".*?</a>'); url=re.search(r'href="([^"]+)"',wa).group(1)
         assert 'data-abrir-cookies' in pie and 'se_consent' in coo
         _m=re.search(r'<div class="pie-marca">(.*?)</div>',pie,re.S); assert _m,u
-        _banda='<div class="pie-banda"><div class="w">'+_m.group(1).replace('logo-horizontal-blanco.svg','logo-horizontal.svg')+'</div></div>\n'
-        pie=pie.replace(_m.group(0),'',1)
+        _p=re.search(r'<p>.*?</p>',_m.group(1),re.S).group(0)
+        _banda='<div class="pie-banda"><div class="w">'+_p+'</div></div>\n'
+        pie=pie.replace(_m.group(0),_m.group(0).replace(_p,''),1)
         n,k=re.subn(r'<footer class="pie">.*?</footer>',lambda _:_banda+pie,n,flags=re.S); assert k==1,u
         n=re.sub(r'href="https://wa\.me/34601869668"',lambda _:f'href="{url}" target="_blank" rel="noopener"',n)
         n=re.sub(r'<form class="fc[^"]*" data-captacion.*?</form>',formulario,n,flags=re.S)
