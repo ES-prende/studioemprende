@@ -6,7 +6,7 @@ function listos(fn){
   cola.push(fn); if(cargando)return; cargando=true;
   window.seTurnstile=function(){listo=true;cola.splice(0).forEach(function(x){x()})};
   var s=document.createElement('script');s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=seTurnstile';s.async=true;
-  s.onerror=function(){cargando=false;cola=[];document.querySelectorAll('form.fc .fc-fin').forEach(function(p){aviso(p,'No se ha podido cargar la comprobación de seguridad. Llámanos al 601 86 96 68 o escríbenos por WhatsApp.')})};
+  s.onerror=function(){cargando=false;cola=[];s.remove();document.querySelectorAll('form.fc').forEach(function(f){var c=f.querySelector('.fc-ts'),p=f.querySelector('.fc-fin');if(!c||!c.dataset.puesto)return;delete c.dataset.puesto;f.seEspera=false;if(f.seTexto)suelta(f);aviso(p,'No se ha podido cargar la comprobación de seguridad. Llámanos al 601 86 96 68 o escríbenos por WhatsApp.')})};
   document.head.appendChild(s);
 }
 function aviso(p,t){p.textContent=t;p.hidden=false}

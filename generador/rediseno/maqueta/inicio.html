@@ -486,7 +486,7 @@ h1,h2,h3{text-wrap:balance}
 :root{--gr-linea:#DCD6D8;--gr-texto:#55555A;--cb:#7A2638;--cbo:#5E1A2A;--cbc:#B4495F;--cn:#1C1C1E;--cw:#FFFFFF}
 html{scroll-behavior:smooth;scroll-padding-top:88px}
 .mnav{position:sticky;top:0;z-index:30;border-bottom:0!important}
-.mnav::before{content:"";position:absolute;inset:0 -100vmax;background:var(--cw);border-bottom:1px solid var(--gr-linea);z-index:-1}
+.mnav::before{content:"";position:absolute;inset:0;border-image:linear-gradient(var(--cw) calc(100% - 1px),var(--gr-linea) 0) fill 0/0/0 100vmax;z-index:-1}
 html body .mnav > .btn-p{background:var(--cb)!important;color:var(--cw)!important;border:1px solid var(--cb)}
 html body .mnav > .btn-p:hover{background:var(--cbo)!important}
 .fc{display:grid;gap:18px;min-width:0}

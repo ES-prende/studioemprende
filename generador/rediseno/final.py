@@ -15,7 +15,7 @@ CSS='''
 .pie-n .pie-base{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;border-top:1px solid #E6D3D7;margin:44px 0 0;padding:24px 0 0;font-size:15px;color:var(--gris)}.pie-n .pie-base a{color:inherit;display:inline-block;padding:4px 0}
 .pie-n a:focus-visible,.cookies button:focus-visible,.cookies a:focus-visible,.wa-flot:focus-visible{outline:3px solid var(--burdeos-claro);outline-offset:3px}
 @media (max-width:1100px){.pie-n .pie-cols{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:900px){.pie-n{padding:48px 0 110px}.pie-n .pie-cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 20px}.pie-n .pie-cols a{padding:8px 0}}
+@media (max-width:900px){.pie-n{padding:48px 0 110px}.pie-n .pie-cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 20px}.pie-n .pie-cols > div:last-child{grid-column:1/-1}.pie-n .pie-cols a{padding:8px 0}}
 .cookies[hidden],.cookies-opc[hidden],.cookies button[hidden]{display:none}
 .cookies{position:fixed;left:24px;bottom:24px;z-index:60;width:440px;max-width:calc(100% - 48px);background:#FFFFFF;color:var(--tinta);border:1px solid var(--burdeos);border-radius:14px;padding:22px 24px;font-size:16px;line-height:1.45;box-shadow:0 18px 50px rgba(94,26,42,.22)}
 .cookies p{margin:0 0 16px;font-size:16px}.cookies p a{color:var(--burdeos)}.cookies p b{display:block;font-size:19px;color:var(--burdeos)}
@@ -45,7 +45,7 @@ def formulario(m):
     f=re.sub(r'<option value="servicio" selected>(.*?)</option>',r'<option value="\1" selected>\1</option>',f)
     f=re.sub(r'<p class="fc-fin"[^>]*>.*?</p>','<p class="fc-fin" role="status" hidden></p>',f)
     f=f.replace('<button class="btn btn-p" type="submit">','<div class="fc-ts"></div><button class="btn btn-p" type="submit">',1)
-    f=re.sub(r'(<input[^>]*name="nombre")',r'\1 maxlength="80"',f); f=re.sub(r'(<input[^>]*name="email")',r'\1 maxlength="120"',f); f=re.sub(r'(<input[^>]*name="telefono")',r'\1 maxlength="20" pattern="[+0-9 ()\\-]{9,20}" title="Escribe un teléfono de al menos 9 cifras"',f); f=f.replace('<textarea ','<textarea maxlength="2000" ')
+    f=re.sub(r'(<input[^>]*name="nombre")',r'\1 maxlength="80"',f); f=re.sub(r'(<input[^>]*name="email")',r'\1 maxlength="120"',f); f=re.sub(r'(<input[^>]*name="telefono")',r'\1 maxlength="20" pattern="[+0-9 \\(\\)\\-]{9,20}" title="Escribe un teléfono de al menos 9 cifras"',f); f=f.replace('<textarea ','<textarea maxlength="2000" ')
     for t in ('action="/enviar.php"','_honey','fc-ts','name="privacidad"','name="nombre"','name="telefono"'): assert t in f,(t,f[:300])
     return f
 def texto(n): return re.sub(r'\s+([,.;:])',r'\1',re.sub(r'\s+',' ',n.get_text(' ',strip=True))).strip()
