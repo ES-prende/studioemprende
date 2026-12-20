@@ -79,6 +79,13 @@ ExpiresByType image/jpeg "access plus 1 year"
 ExpiresByType image/webp "access plus 1 year"
 </IfModule>
 
+# Las páginas se comprueban siempre con el servidor: nadie se queda con una versión antigua guardada
+<IfModule mod_headers.c>
+<FilesMatch "\.html$">
+Header set Cache-Control "no-cache"
+</FilesMatch>
+</IfModule>
+
 # Vídeos de demostración y guías en PDF: son apoyo de la página, no se indexan
 <IfModule mod_headers.c>
 <FilesMatch "\.(mp4|webm|pdf)$">
