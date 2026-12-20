@@ -8,6 +8,7 @@ date_default_timezone_set('Europe/Madrid');
 const DOM = 'https://studioemprende.com';
 const DESTINO = 'info@studioemprende.com';
 const COPIA = 'socialstudioemprende@gmail.com';
+const CRM_LEADS = 'https://crm.forgenex.com/api/v1/op/leads.crear';
 const BREVO_GUIA = 'https://eb3e1314.sibforms.com/serve/MUIFAMdw3qIhp9c2iTigkpd39NskZ7GrXJ58_MDLag9Fx8wmcGOq-Ywh3cByLvLl5ck8GGD6eHGLBrKh_ZYMGxDDD9KBsnTl3Isg5I7oAQmwIdnrVkRMh_0yYMBQF_uiLBfol6FSHM9XxKw-5mi1JWtj6LyoZwNMNnb2gcko-YIH3jkx8Bm0rMr5Uug6vmCUkjog7O_JW6Ti3chr0A==';
 
 $tipo = (string)($_POST['tipo'] ?? '');
@@ -91,13 +92,51 @@ $cuerpo .= "\nPágina: " . linea(mb_substr((string)($_SERVER['HTTP_REFERER'] ?? 
 $cab = "From: Studio Emprende <" . DESTINO . ">" . ($emailOk ? "\r\nReply-To: " . $email : '') . "\r\nCc: " . COPIA . "\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: 8bit";
 $ok = @mail(DESTINO, '=?UTF-8?B?' . base64_encode($asunto . ': ' . $nombre) . '?=', $cuerpo, $cab, '-f' . DESTINO);
 
+// ---- Alta en el CRM (ForgeNEX, entrada de leads) ----
+// La clave solo permite crear leads y la escribe el despliegue en _config.php. Sin clave, este paso se salta.
+// Va después del correo: si el CRM falla, el contacto no se pierde y llega un aviso a DESTINO.
+function crm_lead($clave, $lead) {
+    $ctx = stream_context_create(['http' => ['method' => 'POST', 'timeout' => 8, 'ignore_errors' => true, 'follow_location' => 0,
+        'header' => "Content-Type: application/json\r\nAuthorization: Bearer " . $clave . "\r\nIdempotency-Key: se-" . bin2hex(random_bytes(12)) . "\r\n",
+        'content' => json_encode($lead, JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE)]]);
+    $r = @file_get_contents(CRM_LEADS, false, $ctx);
+    $estado = 0; foreach (($http_response_header ?? []) as $h) { if (preg_match('#^HTTP/\S+ (\d+)#', $h, $m)) { $estado = (int)$m[1]; } }
+    if ($estado >= 200 && $estado < 300) { return ''; }
+    return $estado ? 'HTTP ' . $estado . ' ' . linea(mb_substr((string)$r, 0, 400)) : 'sin respuesta';
+}
+$claveCrm = (string)($cfg['crm_leads'] ?? '');
+$crm = 'sin CRM';
+if (preg_match('/^crm_[A-Za-z0-9_\-]{10,}$/', $claveCrm)) {
+    $pagina = strtok(linea((string)($_SERVER['HTTP_REFERER'] ?? '')), '?#');
+    if (!is_string($pagina) || strpos($pagina, DOM) !== 0) { $pagina = DOM . '/'; }
+    $detalle = $msg;
+    foreach (['etapa', 'punto', 'funcion', 'origen', 'viene_de'] as $k) { $x = linea(campo($k)); if ($x !== '') { $detalle .= "\n" . $etiquetas[$k] . ': ' . $x; } }
+    $servicio = linea(campo('servicio'));
+    $lead = ['nombre' => $nombre, 'mensaje' => trim($detalle) !== '' ? trim($detalle) : 'Solicita que le llamemos.',
+        'origen' => 'web:studioemprende', 'asunto' => $asunto, 'url' => $pagina,
+        'consentimiento' => ['aceptado' => true, 'texto' => 'He leído y acepto la política de privacidad.', 'version' => 'studioemprende-2026-12'],
+        'ip' => $ip, 'user_agent' => substr((string)($_SERVER['HTTP_USER_AGENT'] ?? ''), 0, 300)];
+    if ($emailOk) { $lead['email'] = $email; }
+    if ($telOk) { $lead['telefono'] = $telefono; }
+    if ($servicio !== '') { $lead['servicio'] = $opciones[$servicio] ?? $servicio; }
+    if (($x = linea(campo('empresa', 120))) !== '') { $lead['empresa'] = $x; }
+    foreach (['source', 'medium', 'campaign', 'content'] as $k) { $x = linea(campo('utm_' . $k, 100)); if ($x !== '') { $lead['utm'][$k] = $x; } }
+    $error = crm_lead($claveCrm, $lead);
+    $crm = $error === '' ? 'en el CRM' : 'NO está en el CRM';
+    if ($error !== '') {
+        @mail(DESTINO, '=?UTF-8?B?' . base64_encode('[Aviso] Un contacto de la web no ha entrado en el CRM: ' . $nombre) . '?=',
+            "Añádelo a mano al CRM.\n\n" . $cuerpo . "\nRespuesta del CRM: " . $error . "\n",
+            "From: Studio Emprende <" . DESTINO . ">\r\nCc: " . COPIA . "\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: 8bit", '-f' . DESTINO);
+    }
+}
+
 // Copia de seguridad en el servidor, fuera de la carpeta pública si se puede
 $dir = dirname(__DIR__) . '/registros-contacto';
 if (!is_dir($dir) && !@mkdir($dir, 0750)) { $dir = __DIR__ . '/_registros'; }
 if (!is_dir($dir)) { @mkdir($dir, 0750); }
 if (strpos($dir, '/_registros') !== false && !file_exists($dir . '/.htaccess')) { @file_put_contents($dir . '/.htaccess', "Require all denied\nDeny from all\n"); }
 $guardado = false;
-if ($h = @fopen($dir . '/contactos-' . date('Y') . '.csv', 'a')) { flock($h, LOCK_EX); $guardado = fputcsv($h, [date('c'), $asunto, $nombre, $email, campo('telefono', 20), campo('empresa', 120), linea(($tipo === 'guia-negocio' ? '[Guía] ' : '') . ($opciones[campo('servicio')] ?? campo('servicio')) . ' ' . $msg), $ok ? 'enviado' : 'NO ENVIADO']) !== false; flock($h, LOCK_UN); fclose($h); }
+if ($h = @fopen($dir . '/contactos-' . date('Y') . '.csv', 'a')) { flock($h, LOCK_EX); $guardado = fputcsv($h, [date('c'), $asunto, $nombre, $email, campo('telefono', 20), campo('empresa', 120), linea(($tipo === 'guia-negocio' ? '[Guía] ' : '') . ($opciones[campo('servicio')] ?? campo('servicio')) . ' ' . $msg), $ok ? 'enviado' : 'NO ENVIADO', $crm]) !== false; flock($h, LOCK_UN); fclose($h); }
 if (!$ok && !$guardado) { fin(false, 'No se ha podido enviar el mensaje. Escríbenos a ' . DESTINO . ' o por WhatsApp.', 500); }
 
 if ($emailOk) {
