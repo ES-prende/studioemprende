@@ -29,7 +29,7 @@ ARTICULOS = BP.ARTICULOS + BF.ARTICULOS + ARTICULOS
 ALT.update(BF.ALT); ALT.update(BP.ALT)
 FAQS_BLOG = dict(BF.FAQS); FAQS_BLOG.update(BP.FAQS); FAQS_BLOG.update(BN.FAQS)
 ALT.update(BN.ALT); RB.RESUMEN.update(BN.RESUMEN)
-from guias import GUIAS, GRUPOS, SERVICIO_GUIAS
+from guias import GUIAS, GRUPOS, SERVICIO_GUIAS, PUBLICADA
 from pix import PIX_HUB, PIX_PAGINAS
 from legales import HIST, AVISO, PRIVACIDAD, COOKIES
 
@@ -935,7 +935,7 @@ for slug, grupo, titulo, meta, h1, resumen, secciones, faqs, servs, blogs, rel i
         m=migas("../", ("Guías", "index.html"), (h1, None)), gn=e(dict(GRUPOS)[grupo]), h1=e(h1), res=e(resumen), ind=indice, lead=e(meta), secs=secs, faq=faqh, aside=aside, rel=relh,
         blog=('<div class="cab" style="margin:40px 0 20px"><p class="kicker">Del blog</p></div><div class="rejilla">%s</div>' % blogh) if blogh else "")
     art = {"@type": "Article", "headline": h1, "description": meta, "inLanguage": "es", "author": {"@id": DOM + "/#org"}, "publisher": {"@id": DOM + "/#org"},
-           "@id": "%s/guias/%s#article" % (DOM, slug), "datePublished": "2026-10-12", "dateModified": "__FMOD__", "mainEntityOfPage": {"@id": "%s/guias/%s" % (DOM, slug)}, "image": DOM + "/assets/img/og-imagen.png",
+           "@id": "%s/guias/%s#article" % (DOM, slug), "datePublished": PUBLICADA.get(slug, "2026-10-12"), "dateModified": "__FMOD__", "mainEntityOfPage": {"@id": "%s/guias/%s" % (DOM, slug)}, "image": DOM + "/assets/img/og-imagen.png",
            "abstract": resumen}
     pagina("guias/%s.html" % slug, titulo, meta, html + cta("../"), ld_extra=art, tipo="article", faqs=faqs, extra_pagina={"mainEntity": {"@id": "%s/guias/%s#article" % (DOM, slug)}})
 

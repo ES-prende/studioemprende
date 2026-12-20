@@ -376,8 +376,8 @@ for u,f in sorted(R.items()):
     if fl: falta[u]=fl
 # páginas nuevas
 AMP={'monta-tu-negocio':['/guias/como-emprender-un-negocio','/guias/ideas-de-negocio-en-espana','/guias/ayudas-para-jovenes-emprendedores','/guias/como-registrar-una-empresa-en-espana'],
-'crea-tu-agencia':['/montar-agencia-de-ia','/vender-programas-de-gestion-con-ia','/blog/formacion-en-ia-desde-cero','/servicios/formacion-ia/'],
-'ya-tengo-mi-app':['/blog/app-movil-para-mi-negocio','/servicios/apps-moviles/','/guias/que-es-saas-software-como-servicio'],
+'crea-tu-agencia':['/guias/como-vender-agentes-de-ia','/montar-agencia-de-ia','/vender-programas-de-gestion-con-ia','/blog/formacion-en-ia-desde-cero','/servicios/formacion-ia/'],
+'ya-tengo-mi-app':['/guias/publicar-app-hecha-con-lovable','/guias/crear-una-app-con-ia-sin-programar','/blog/app-movil-para-mi-negocio','/servicios/apps-moviles/','/guias/que-es-saas-software-como-servicio'],
 'ya-tengo-mi-software':['/guias/que-es-un-software','/guias/desarrollo-de-software-a-medida','/guias/tipos-de-software','/servicios/migraciones-e-integraciones/']}
 def nuevas_sec(h):
     def f(m):

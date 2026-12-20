@@ -2,7 +2,7 @@
 # Campos: slug, grupo, titulo(<=60), meta, h1, resumen (respuesta directa, AEO), secciones [(h2, html)], faq [(q, a)],
 #         servicios relacionados [slugs], blog relacionado [slugs], guias relacionadas [slugs]
 
-GRUPOS = [("emprender", "Empezar a emprender"), ("montar", "Montar el negocio"), ("software", "Software y ERP"), ("sectores", "Software por sectores"), ("web", "Tu web")]
+GRUPOS = [("emprender", "Empezar a emprender"), ("montar", "Montar el negocio"), ("ia", "Vender y crear con IA"), ("software", "Software y ERP"), ("sectores", "Software por sectores"), ("web", "Tu web")]
 
 GUIAS = [
 ("que-es-un-emprendedor", "emprender",
@@ -277,6 +277,9 @@ GUIAS = [
 
 from guias2 import GUIAS2
 GUIAS += GUIAS2
+from guias3 import GUIAS3, PUBLICADAS
+GUIAS += GUIAS3
+PUBLICADA = {g[0]: PUBLICADAS for g in GUIAS3}
 
 # Qué guías se enlazan desde cada página de servicio existente
 SERVICIO_GUIAS = {}

@@ -107,6 +107,9 @@ El precio depende de lo que necesites y se entrega por escrito antes de empezar.
 - [Software a medida para residencias, ayuda a domicilio y ONG](https://studioemprende.com/guias/software-a-medida-para-residencias-y-ong): En el sector asistencial la información tiene que estar al día y al alcance de quien cuida, y en las asociaciones casi todo el trabajo administrativo lo hacen pocas personas.
 - [Software a medida para energía, renovables y medio ambiente](https://studioemprende.com/guias/software-a-medida-para-energia): Instalar placas, gestionar residuos o auditar consumos son actividades con mucha documentación y muchas visitas.
 - [Software a medida para startups, agencias y empresas tecnológicas](https://studioemprende.com/guias/software-a-medida-para-startups-y-agencias): Las empresas tecnológicas y creativas suelen tener buen producto y mala gestión interna.
+- [Vender agentes de IA a empresas sin empezar solo](https://studioemprende.com/guias/como-vender-agentes-de-ia): Para vender agentes de IA hace falta algo más que saber crearlos: una oferta clara, un tipo de empresa al que dirigirte, una demostración que se entienda y alguien que responda cuando algo falle.
+- [¿Tienes una app hecha con Lovable? Cuéntanosla antes de publicarla](https://studioemprende.com/guias/publicar-app-hecha-con-lovable): Una app hecha con Lovable puede funcionar bien contigo y fallar cuando entran clientes de verdad.
+- [¿Se puede crear una app con IA sin saber programar?](https://studioemprende.com/guias/crear-una-app-con-ia-sin-programar): Sí, con IA puedes tener una primera versión de tu app sin saber programar, y sirve para enseñar tu idea.
 
 ## Casos de éxito
 - [Caso ContrataLux: marca, web, SEO, redes y CRM a medida](https://studioemprende.com/casos/contratalux)
