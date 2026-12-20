@@ -52,6 +52,7 @@ shutil.copytree(os.path.join(AQUI, "fonts"), OUT + "/assets/fonts")
 shutil.copy(os.path.join(AQUI, "casos.css"), OUT + "/assets/css/casos.css")
 shutil.copy(os.path.join(AQUI, "landings.css"), OUT + "/assets/css/landings.css")
 shutil.copytree(os.path.join(AQUI, "casos_media"), OUT + "/assets/img/casos")
+shutil.copytree(os.path.join(AQUI, "conoceme_media"), OUT + "/assets/img/conoceme")
 for src, dst in [("horizontal/studio-emprende-horizontal-color.svg", "logo-horizontal.svg"),
                  ("horizontal/studio-emprende-horizontal-blanco.svg", "logo-horizontal-blanco.svg"),
                  ("vertical/studio-emprende-vertical-color.svg", "logo-vertical.svg"),
@@ -123,14 +124,16 @@ def cabecera(r):
 </div></header>""".format(r=r, cols=cols)
 
 def pie(r):
-    prod = "".join('<a href="%sservicios/%s.html">%s</a>' % (r, s[0], e(s[2].split(" ·")[0])) for s in SECCIONES if s[1] in ("software", "producto", "ia"))
+    _p = ['<a href="%sservicios/%s.html">%s</a>' % (r, s[0], e(s[2].split(" ·")[0])) for s in SECCIONES if s[1] in ("software", "producto", "ia")]
+    # Se ven los 5 primeros para que la columna acabe a la altura de las demás; el resto, en un desplegable
+    prod = "".join(_p[:5]) + '<details class="pie-mas"><summary>Más productos</summary>' + "".join(_p[5:])
     quien = "".join('<a href="%sservicios/%s.html">%s</a>' % (r, s[0], e(s[2])) for s in by_menu("clientes"))
     return """<footer class="pie"><div class="w">
 <div class="pie-top"><div class="pie-marca"><img src="{r}assets/img/logo-horizontal-blanco.svg" alt="Studio Emprende" width="200" height="56"><p>Te ayudamos a montar tu negocio, crear tu agencia o llevar tu app o tu software a producción. 100 % online, para toda España.</p></div>
-<div class="pie-cols"><div><b>Qué hacemos</b><a href="{r}monta-tu-negocio.html">Monta tu negocio</a><a href="{r}crea-tu-agencia.html">Crea tu agencia</a><a href="{r}ya-tengo-mi-app.html">Llevamos tu app a producción</a><a href="{r}ya-tengo-mi-software.html">Llevamos tu software a producción</a><a href="{r}servicios/formacion-ia.html">Formación en IA</a><a href="{r}servicios/index.html">Todos los servicios</a></div><div><b>Productos</b>{prod}<a href="{r}servicios/pix/index.html">IA empresarial</a><a href="{r}servicios/webs.html">Webs</a></div><div><b>Para quién</b>{quien}</div>
+<div class="pie-cols"><div><b>Qué hacemos</b><a href="{r}monta-tu-negocio.html">Monta tu negocio</a><a href="{r}crea-tu-agencia.html">Crea tu agencia</a><a href="{r}ya-tengo-mi-app.html">Llevamos tu app a producción</a><a href="{r}ya-tengo-mi-software.html">Llevamos tu software a producción</a><a href="{r}servicios/formacion-ia.html">Formación en IA</a><a href="{r}servicios/index.html">Todos los servicios</a></div><div><b>Productos</b>{prod}<a href="{r}servicios/pix/index.html">IA empresarial</a><a href="{r}servicios/webs.html">Webs</a></details></div><div><b>Para quién</b>{quien}</div>
 <div><b>Recursos</b><a href="{r}guias/index.html">Guías para emprender</a><a href="{r}blog/index.html">Blog</a><a href="{r}temas/index.html">Temas</a><a href="{r}casos/index.html">Portafolio</a><a href="{r}normativas.html">Normativas</a><a href="{r}sectores.html">Sectores</a><a href="{r}precios.html">Cuánto cuesta</a><a href="{r}mapa-web.html">Mapa de la web</a></div>
-<div><b>Empresa</b><a href="{r}sobre-nosotros.html">Sobre nosotros</a><a href="{r}partners.html">Hazte partner</a><a href="{r}contacto.html">Contacto</a><a href="{r}contacto.html#diagnostico">Diagnóstico gratis</a></div><div><b>Contacto</b><a href="https://api.whatsapp.com/send/?phone=34601869668&type=phone_number&app_absent=0" target="_blank" rel="noopener">WhatsApp 601 86 96 68</a><a href="mailto:info@studioemprende.com">info@studioemprende.com</a><span style="display:block;margin-top:8px">Calle Betis 3, 41449 Alcolea del Río (Sevilla)</span></div></div></div>
-<div class="pie-base"><span>© 2026 Studio Emprende · INTELIGENCIA SEVILLA SL · NIF B88763818 · Página actualizada el <!--FECHA_ACT--></span><span><a href="{r}aviso-legal.html">Aviso legal</a> · <a href="{r}privacidad.html">Privacidad</a> · <a href="{r}cookies.html">Cookies</a> · <a href="#" data-abrir-cookies>Configurar cookies</a></span></div>
+<div><b>Empresa</b><a href="{r}conoceme.html">Conóceme</a><a href="{r}sobre-nosotros.html">Sobre nosotros</a><a href="{r}partners.html">Hazte partner</a><a href="{r}contacto.html">Contacto</a><a href="{r}contacto.html#diagnostico">Diagnóstico gratis</a></div><div><b>Contacto</b><a href="https://api.whatsapp.com/send/?phone=34601869668&type=phone_number&app_absent=0" target="_blank" rel="noopener">WhatsApp 601 86 96 68</a><a href="mailto:info@studioemprende.com">info@studioemprende.com</a><span style="display:block;margin-top:8px">Calle Betis 3, 41449 Alcolea del Río (Sevilla)</span></div></div></div>
+<div class="pie-base"><span>© 2026 Studio Emprende</span><span><a href="{r}aviso-legal.html">Aviso legal</a> · <a href="{r}privacidad.html">Privacidad</a> · <a href="{r}cookies.html">Cookies</a> · <a href="#" data-abrir-cookies>Configurar cookies</a></span></div>
 </div></footer>
 <script src="{r}assets/js/main.js"></script>
 <div class="cookies" id="cookies" role="dialog" aria-live="polite" aria-label="Aviso de cookies" hidden>
@@ -835,6 +838,15 @@ pagina("gracias.html", "Mensaje recibido · Studio Emprende", "Hemos recibido tu
 # ---------- SOBRE NOSOTROS ----------
 pagina("sobre-nosotros.html", "Sobre nosotros · Studio Emprende", "Studio Emprende ayuda a emprendedores y pymes con software, IA y webs, 100 % online.",
        '<section class="page-hero"><div class="w">%s<h1>Sobre nosotros</h1><p class="lead">Ayudamos a quien emprende a tener un negocio ordenado, visible y automatizado desde el primer día.</p></div></section><section class="sec"><div class="w rejilla"><div class="tarjeta"><h3>Un interlocutor fijo</h3><p>Hablas siempre con la misma persona, que conoce tu negocio.</p></div><div class="tarjeta"><h3>Plazos por escrito</h3><p>Cada propuesta lleva sus fases y fechas antes de empezar.</p></div><div class="tarjeta"><h3>100 %% online</h3><p>Trabajamos con negocios de toda España.</p></div></div></div>%s</section>%s%s%s' % (migas("", ("Sobre nosotros", None)), HIST, PER.SOBRE, FORM.equipo_html(""), cta("")), tipo_pagina="AboutPage", ld_extra=FORM.JORDAN)
+
+# ---------- CONÓCEME (la historia de Sandra; el cuerpo definitivo está en rediseno/conoceme.py) ----------
+_SANDRA = {"@type": "Person", "@id": DOM + "/conoceme#sandra", "name": "Sandra Delgado", "url": DOM + "/conoceme",
+           "image": DOM + "/assets/img/conoceme/sandra-delgado.webp",
+           "jobTitle": ["CEO de Inteligencia Sevilla", "Product Manager en ForgeNEX"],
+           "worksFor": [{"@type": "Organization", "name": "Inteligencia Sevilla"}, {"@type": "Organization", "name": "ForgeNEX"}],
+           "sameAs": ["https://www.linkedin.com/in/sandra-inteligencia-sevilla"]}
+pagina("conoceme.html", "Conóceme: Sandra Delgado · Studio Emprende", "Soy Sandra Delgado. Emprender no es un camino de rosas: te cuento lo que me costó montar mi negocio y por qué hoy te ayudo a tener la base del tuyo en días.",
+       '<section class="page-hero"><div class="w">%s<h1>Conóceme</h1><p class="lead">Soy Sandra Delgado.</p></div></section>' % migas("", ("Conóceme", None)), tipo_pagina="ProfilePage", ld_extra=_SANDRA)
 
 pagina("partners.html", PT.TITULO + " · Studio Emprende", PT.META, PT.html(migas("", ("Partners", None)), _faq_html(PT.FAQS), DOM) + cta(""), faqs=PT.FAQS)
 # ---------- LANDINGS DE CAPTACIÓN (dolores + formulario) ----------

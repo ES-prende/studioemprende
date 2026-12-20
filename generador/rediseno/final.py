@@ -2,19 +2,33 @@
 Aquí vuelven el pie completo, el aviso de cookies, la medición, el WhatsApp flotante y los formularios que envían."""
 import re,os,glob,json,hashlib,shutil,html
 from bs4 import BeautifulSoup as BS
-import portafolio
+import portafolio, conoceme
 AQUI=os.path.dirname(os.path.abspath(__file__)); BASE='/assets/rediseno/'
 CSS='''
 .saltar{position:absolute;left:-9999px}.saltar:focus{left:16px;top:16px;z-index:99;background:#FFFFFF;color:var(--burdeos);padding:10px 16px;border-radius:10px}
-.pie-n{background:#FFFFFF;color:var(--tinta);border-top:1px solid #E6D3D7;padding:64px 0 32px;font-size:16px;line-height:1.45}
+.pie-n{background:var(--burdeos);color:#FFFFFF;border-top:0;padding:64px 0 32px;font-size:16px;line-height:1.45}
 .pie-n .w{display:block}
 .pie-n .pie-marca{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center;margin:0 0 44px}
 .pie-n .pie-marca img{width:150px;height:auto}.pie-n .pie-marca p{margin:0;max-width:560px;font-size:18px}
 .pie-n .pie-cols{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) minmax(0,1.32fr);gap:36px 26px}
-.pie-n .pie-cols > div{min-width:0}.pie-n .pie-cols b{display:block;font-weight:600;font-size:17px;color:var(--burdeos);margin:0 0 10px}
-.pie-n .pie-cols a{display:block;color:var(--tinta);text-decoration:none;padding:5px 0;overflow-wrap:break-word}.pie-n .pie-cols a[href*="wa.me"],.pie-n .pie-cols a[href^="mailto"],.pie-n .pie-cols a[href^="tel"]{white-space:nowrap}.pie-n .pie-cols a:hover{color:var(--burdeos);text-decoration:underline}
-.pie-n .pie-base{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;border-top:1px solid #E6D3D7;margin:44px 0 0;padding:24px 0 0;font-size:15px;color:var(--gris)}.pie-n .pie-base a{color:inherit;display:inline-block;padding:4px 0}
-.pie-n a:focus-visible,.cookies button:focus-visible,.cookies a:focus-visible,.wa-flot:focus-visible{outline:3px solid var(--burdeos-claro);outline-offset:3px}
+.pie-n .pie-cols > div{min-width:0}.pie-n .pie-cols b{display:block;font-weight:600;font-size:17px;color:#F3CBD4;margin:0 0 10px}
+.pie-n .pie-cols a{display:block;color:#FFFFFF;text-decoration:none;padding:5px 0;overflow-wrap:break-word}.pie-n .pie-cols a[href*="wa.me"],.pie-n .pie-cols a[href^="mailto"],.pie-n .pie-cols a[href^="tel"]{white-space:nowrap}.pie-n .pie-cols a:hover{color:#FFFFFF;text-decoration:underline}.pie-n .pie-cols span{color:#FFFFFF}
+.pie-n .pie-base{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;border-top:1px solid rgba(255,255,255,.28);margin:44px 0 0;padding:24px 0 0;font-size:15px;color:#F3CBD4}.pie-n .pie-base a{color:inherit;display:inline-block;padding:4px 0}
+.pie-n a:focus-visible{outline:3px solid #FFFFFF;outline-offset:3px}.cookies button:focus-visible,.cookies a:focus-visible,.wa-flot:focus-visible{outline:3px solid var(--burdeos-claro);outline-offset:3px}
+.pie-n .pie-mas summary{list-style:none;cursor:pointer;color:#F3CBD4;font-weight:500;padding:5px 0;display:inline-flex;gap:8px;align-items:center}.pie-n .pie-mas summary::-webkit-details-marker{display:none}.pie-n .pie-mas summary::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .15s ease}.pie-n .pie-mas[open] summary::after{transform:translateY(2px) rotate(-135deg)}.pie-n .pie-mas[open] summary{margin-bottom:4px}.pie-n .pie-mas summary:focus-visible{outline:3px solid #FFFFFF;outline-offset:3px}
+.gr{padding:72px 0 88px}.gr .gr-caja{display:flex;flex-direction:column;align-items:center;text-align:center;max-width:680px;margin:0 auto}
+.gr h1{margin:26px 0 14px;color:var(--burdeos);overflow-wrap:break-word;min-width:0}.gr .lead{margin:0 0 10px;color:var(--gris)}.gr .gr-guino{color:var(--burdeos-claro);margin:0 0 30px}
+.gr .gr-acc{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;justify-content:center;margin:0}.gr .gr-acc a:not(.btn){color:var(--burdeos);font-weight:500}
+.gr-planta{width:120px;height:173px;overflow:visible}
+.gr-tallo{stroke-dasharray:80;animation:gr-crece 1.1s .3s ease-out both}.gr-rama{stroke-dasharray:14;animation:gr-crece .5s 1.2s ease-out both}
+.gr-yema{transform-box:fill-box;transform-origin:center;animation:gr-pop .4s 1.5s cubic-bezier(.3,1.6,.5,1) both}
+.gr-hoja1{transform-box:fill-box;transform-origin:0% 100%;animation:gr-pop .6s 1.6s cubic-bezier(.3,1.6,.5,1) both,gr-mece 3s 2.4s ease-in-out infinite}
+.gr-hoja2{transform-box:fill-box;transform-origin:100% 100%;animation:gr-pop .6s 1.9s cubic-bezier(.3,1.6,.5,1) both}
+.gr-gota{opacity:0;animation:gr-cae 1.6s 2.4s ease-in infinite}
+@keyframes gr-crece{from{stroke-dashoffset:80}}@keyframes gr-pop{from{transform:scale(0)}}@keyframes gr-mece{50%{transform:rotate(-6deg)}}
+@keyframes gr-cae{0%{opacity:0;transform:translateY(-10px)}20%,80%{opacity:1}100%{opacity:0;transform:translateY(40px)}}
+@media (prefers-reduced-motion:reduce){.gr-planta *{animation:none!important}.gr-gota{display:none}}
+main:has(> .capt-f:last-child){margin-bottom:96px}@media (max-width:900px){main:has(> .capt-f:last-child){margin-bottom:64px}}
 @media (max-width:1100px){.pie-n .pie-cols{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:900px){.pie-n{padding:48px 0 110px}.pie-n .pie-cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 20px}.pie-n .pie-cols > div:last-child{grid-column:1/-1}.pie-n .pie-cols a{padding:8px 0}}
 .cookies[hidden],.cookies-opc[hidden],.cookies button[hidden]{display:none}
@@ -32,6 +46,21 @@ html .cookies .cookies-btn .btn-p{background:var(--burdeos);color:#FFFFFF}
 html .fc button[disabled]{opacity:.7;cursor:progress}
 .guia-cta{border:2px solid var(--burdeos);border-radius:14px;padding:26px 28px;margin:36px 0;display:flex;flex-wrap:wrap;gap:18px 24px;align-items:center;justify-content:space-between}.guia-cta button{cursor:pointer}
 '''
+
+# Página de gracias: la semilla del logo brota (opción 1 elegida el 20/12/2026)
+GRACIAS='''<section class="gr"><div class="w gr-caja">
+<svg class="gr-planta" viewBox="0 0 90 130" aria-hidden="true"><circle cx="45" cy="108" r="14" fill="none" stroke="#7A2638" stroke-width="1.8"/><circle cx="45" cy="108" r="4.5" fill="#8A6A1F"/>
+<path class="gr-tallo" d="M45 94V40" fill="none" stroke="#7A2638" stroke-width="1.8" stroke-linecap="round"/>
+<path class="gr-rama" d="M45 70h10M45 58h7" fill="none" stroke="#7A2638" stroke-width="1.8" stroke-linecap="round"/>
+<circle class="gr-yema" cx="57" cy="70" r="2.6" fill="#8A6A1F"/><circle class="gr-yema" cx="54" cy="58" r="2.6" fill="#8A6A1F"/>
+<path class="gr-hoja1" d="M45 44c0-20 12-32 32-32 0 20-12 32-32 32z" fill="#8A6A1F"/>
+<path class="gr-hoja2" d="M45 52c0-12-8-20-20-20 0 12 8 20 20 20z" fill="none" stroke="#7A2638" stroke-width="1.8"/>
+<circle class="gr-gota" cx="22" cy="0" r="2.4" fill="#B4495F"/></svg>
+<h1>¡Tu idea ya ha echado raíces!</h1>
+<p class="lead">Hemos recibido tu mensaje. Te respondemos en menos de 24 horas laborables.</p>
+<p class="gr-guino">Mientras tanto, nosotros la regamos.</p>
+<p class="gr-acc"><a class="btn btn-p" href="{WA}" target="_blank" rel="noopener">Escribir por WhatsApp</a><a href="/">Volver al inicio</a></p>
+</div></section>'''
 NOFORM={'/gracias','/404'}
 def limpio(h,SUST):
     for u,v in SUST.items(): h=h.replace(f'href="{v}"',f'href="{u}"').replace(f'href="{v}#',f'href="{u}#')
@@ -55,7 +84,7 @@ def datos(head,cuerpo,u):
     S=BS(cuerpo,'html.parser'); fs=[]
     for d in S.select('details'):
         s=d.summary
-        if 'menu-m' in (d.get('class') or []) or not s: continue
+        if {'menu-m','pie-mas'} & set(d.get('class') or []) or not s: continue
         q=texto(s); s.extract(); a=texto(d)
         if q and a and q not in [x[0] for x in fs]: fs.append((q,a))
     def f(m):
@@ -67,7 +96,7 @@ def datos(head,cuerpo,u):
                 if isinstance(x.get('hasPart'),dict) and x['hasPart'].get('@id')==faq[0]['@id']: del x['hasPart']
         return '<script type="application/ld+json">'+json.dumps(d,ensure_ascii=False).replace('</','<\\/')+'</script>'
     return re.sub(r'<script type="application/ld\+json">(.*?)</script>',f,head,flags=re.S)
-PROHIBIDO=['class="vp"','todavía no se envía','vista previa todavía','inicio.html','Jordan','Impulso Inicial','Llave en Mano','Arma tu pack','40 € la hora','40 €/hora','precios y packs','/Users/','localhost','data:image/']
+PROHIBIDO=['class="vp"','todavía no se envía','vista previa todavía','inicio.html','Jordan','Impulso Inicial','pack Llave en Mano','Llave en Mano:','3.690','Arma tu pack','40 € la hora','40 €/hora','precios y packs','/Users/','localhost','data:image/']
 def todo(D,OUT,R,SUST,TITULOS,falta,SUELTOS):
     F=OUT+BASE; os.makedirs(F); err=[]
     clave=open(AQUI+'/../turnstile.txt').read().strip(); js=open(AQUI+'/formulario.js').read().replace('__SITEKEY__',clave)
@@ -90,7 +119,7 @@ def todo(D,OUT,R,SUST,TITULOS,falta,SUELTOS):
         def pieza(p,q=cola):
             m=re.search(p,q,re.S); assert m,(u,p); return m.group(0)
         gtm=pieza(r'<!-- Google Tag Manager \(noscript\).*?End Google Tag Manager \(noscript\) -->'); saltar='<a class="saltar" href="#contenido">Saltar al contenido</a>'
-        pie=pieza(r'<footer class="pie">.*?</footer>').replace('class="pie"','class="pie-n"',1).replace('logo-horizontal-blanco.svg','logo-horizontal.svg').replace('width="200" height="56"','width="200" height="56" loading="lazy"')
+        pie=pieza(r'<footer class="pie">.*?</footer>').replace('class="pie"','class="pie-n"',1).replace('width="200" height="56"','width="200" height="56" loading="lazy"')
         coo=pieza(r'<div class="cookies" id="cookies".*?</div>\s*</div>\s*<script>.*?</script>'); wa=pieza(r'<a class="wa-flot".*?</a>'); url=re.search(r'href="([^"]+)"',wa).group(1)
         assert 'data-abrir-cookies' in pie and 'se_consent' in coo
         n,k=re.subn(r'<footer class="pie">.*?</footer>',lambda _:pie,n,flags=re.S); assert k==1,u
@@ -99,7 +128,10 @@ def todo(D,OUT,R,SUST,TITULOS,falta,SUELTOS):
         if u=='/': n=n.replace('<header class="heroM"','<header id="contenido" class="heroM"',1)
         else: n=n.replace('<main>','<main id="contenido">',1)
         assert 'id="contenido"' in n,u
+        n,mas=conoceme.aplicar(u,n); est+=mas
         if u in NOFORM: n=re.sub(r'<section class="capt-f".*?</section>|<section class="llamada">.*?</section>|<div class="barra-m">.*?</div>','',n,flags=re.S).replace('href="#formulario"','href="/contacto"')
+        if u=='/gracias':
+            n,k=re.subn(r'<section class="hero r-h">.*?</section>',lambda _:GRACIAS.replace('{WA}',url),n,count=1,flags=re.S); assert k==1
         if u=='/contacto': n=n.replace('<section class="capt-f" id="formulario">','<section class="capt-f" id="formulario"><span id="diagnostico"></span>',1)
         extra=''
         if 'id="guia-dlg"' in cola:   # ventana de la guía de ChatGPT, tal como estaba y con los colores de la marca
@@ -114,7 +146,7 @@ def todo(D,OUT,R,SUST,TITULOS,falta,SUELTOS):
         n=n.replace('/medios/',BASE); est=est.replace('/medios/',BASE)
         r=datos(head,n,u)+est+sc0+'\n</head>\n'+body+'\n'+gtm+'\n'+saltar+n.strip()+'\n'+coo+wa+extra+'\n</body>\n</html>\n'
         # comprobaciones: si falta algo, no se publica
-        for x in ('GTM-52BRGTG9','analytics.ahrefs.com','<title>','name="description"','name="robots"','id="cookies"','INTELIGENCIA SEVILLA SL','</main>'):
+        for x in ('GTM-52BRGTG9','analytics.ahrefs.com','<title>','name="description"','name="robots"','id="cookies"','/aviso-legal','</main>'):
             if x not in r: err.append((u,'falta '+x))
         if 'rel="canonical"' in o and 'rel="canonical"' not in r: err.append((u,'canonical'))
         if 'Negocio en Marcha' in r: err.append((u,'sobra el pack Negocio en Marcha'))

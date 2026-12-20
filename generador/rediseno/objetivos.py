@@ -13,9 +13,9 @@ INI=[
 BLOQUE='<section class="bl lay v3"><div class="w bg"><h2 class="fijo">Cómo te ayudamos</h2><div class="cont"><div class="items" style="--n:3">'+''.join(f'<div class="item"><h3>{a}</h3><p>{b}</p></div>' for a,b in [
 ('Estudiamos tu idea','Vemos si tiene clientes, qué necesita para funcionar y qué puede esperar.'),
 ('Te enseñamos a montarla','Avanzas en tu propio negocio en cada sesión y aprendes a llevarlo tú.'),
-('La montamos por ti','Nos ocupamos de la marca, la web y la gestión, y recibes tu negocio listo para empezar.')])+'</div></div></div></section>'
+('La montamos por ti','Nos ocupamos de la marca, la web y la gestión, y recibes tu negocio llave en mano, listo para empezar.')])+'</div></div></div></section>'
 MON=[
-('Te ayudamos desde la idea: haz que','Estudiamos tu idea y la montamos contigo o por ti. Haz que',1),
+('Te ayudamos desde la idea: haz que','Tu negocio llave en mano. Estudiamos tu idea y la montamos contigo o por ti. Haz que',1),
 ('Autónomos que quieren tener su negocio controlado','Autónomos y empresas que quieren tener su negocio controlado',1),
 ('<li>Aprendes en sesiones prácticas</li>','<li>Eliges qué quieres aprender y qué nos dejas a nosotros</li>',1),
 ('<li>Te guiamos desde la idea</li>','<li>Estudiamos tu idea y te decimos qué necesita</li>',1),

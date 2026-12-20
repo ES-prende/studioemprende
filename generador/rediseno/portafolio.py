@@ -33,7 +33,7 @@ def ficha(p):
 def bloque(titulo):
     return f'<section class="s pf-n" id="portafolio"><div class="w"><h2>{titulo}</h2>\n'+''.join(map(ficha,PROYECTOS))+'</div></section>\n'
 PARTNERS=r'<li><a[^>]*href="/partners"[^>]*>Partners</a></li>'
-MENU='<style>.mnav > .btn{white-space:nowrap}@media (min-width:1241px){html body .mnav > ul{gap:13px}html body .mnav{gap:18px}}@media (min-width:1400px){html body .mnav > ul{gap:17px}}</style>'
+MENU='<style>.mnav > .btn{white-space:nowrap}@media (min-width:1241px){html body .mnav > ul{gap:13px}html body .mnav{gap:18px}}@media (min-width:1400px){html body .mnav > ul{gap:17px}}@media (min-width:1241px){html body .mnav > ul{gap:9px}html body .mnav{gap:12px}html body .mnav > ul a{font-size:14.5px}}</style>'
 def aplicar(u,n):
     """Devuelve el cuerpo con el portafolio y los estilos que necesita esa página."""
     i=n.index('<nav class="mnav"'); j=n.index('</nav>',i); nav=n[i:j]
