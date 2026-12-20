@@ -259,7 +259,6 @@ https://studioemprende.com/servicios/problemas-sin-resolver/formacion-rapida-de-
 https://studioemprende.com/servicios/problemas-sin-resolver/turnos-y-ausencias-integrados
 https://studioemprende.com/servicios/autonomos/kit-de-arranque-web-google-business-y-facturacion
 https://studioemprende.com/servicios/autonomos/automatizacion-del-dia-a-dia
-https://studioemprende.com/servicios/autonomos/packs-con-precio-cerrado
 https://studioemprende.com/servicios/pequenas-empresas/no-pierdas-clientes-whatsapp-ia-y-recepcionista-de-voz
 https://studioemprende.com/servicios/pequenas-empresas/cobra-antes-cobros-y-tesoreria
 https://studioemprende.com/servicios/pequenas-empresas/ahorra-horas-programa-de-gestion-y-facturas-automaticas
@@ -309,6 +308,10 @@ https://studioemprende.com/servicios/pix/seguridad-y-control
 https://studioemprende.com/servicios/pix/casos-por-sector
 https://studioemprende.com/servicios/pix/implantacion-y-precios
 https://studioemprende.com/precios
+https://studioemprende.com/monta-tu-negocio
+https://studioemprende.com/crea-tu-agencia
+https://studioemprende.com/ya-tengo-mi-app
+https://studioemprende.com/ya-tengo-mi-software
 https://studioemprende.com/normativas
 https://studioemprende.com/sectores
 https://studioemprende.com/contacto

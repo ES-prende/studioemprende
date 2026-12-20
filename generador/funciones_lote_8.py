@@ -246,7 +246,7 @@ PAGINAS = {
     ("Registro de asistencia", "Quién se formó, cuándo y en qué módulo, para tu expediente de cumplimiento."),
     ("Inventario de herramientas", "Lista de las IA que usa la plantilla, revisada durante el curso."),
   ]),
-  ("¿Quién lo imparte y cómo se organiza?", "Lo imparte Jordan García, formador del equipo, online o presencial en tu empresa. Si ya sabes que estás obligado y solo necesitas resolverlo, aquí está el curso; si aún tienes dudas sobre a quién afecta, lo explicamos en el artículo del blog sobre formación en IA y AI Act. La formación puede bonificarse por FUNDAE si cumple sus requisitos.", []),
+  ("¿Quién lo imparte y cómo se organiza?", "Lo imparte el equipo de formación de Studio Emprende, online o presencial en tu empresa. Si ya sabes que estás obligado y solo necesitas resolverlo, aquí está el curso; si aún tienes dudas sobre a quién afecta, lo explicamos en el artículo del blog sobre formación en IA y AI Act. La formación puede bonificarse por FUNDAE si cumple sus requisitos.", []),
  ],
  "faqs": [
   ("¿Qué contenidos debe tener un curso de alfabetización en IA?", "El reglamento no fija un temario cerrado: pide conocimientos suficientes según el puesto y el uso. Por eso adaptamos los contenidos a cada grupo de trabajadores."),
@@ -364,7 +364,7 @@ PAGINAS = {
     ("IA en tu agenda", "Preparar un consejo, resumir un informe largo o ensayar una negociación con un asistente."),
     ("Liderar el cambio", "Cómo presentar la IA al equipo para que se vea como ayuda y no como amenaza."),
   ]),
-  ("¿Cómo se organiza?", "Son sesiones individuales, online o presenciales, con Jordan García como mentor, a lo largo de varias semanas. Entre sesión y sesión pruebas lo trabajado con casos reales de tu empresa. Al final tienes un plan de prioridades de IA para tu organización, firmado por ti, no por un consultor.", []),
+  ("¿Cómo se organiza?", "Son sesiones individuales, online o presenciales, con una persona del equipo como mentora, a lo largo de varias semanas. Entre sesión y sesión pruebas lo trabajado con casos reales de tu empresa. Al final tienes un plan de prioridades de IA para tu organización, firmado por ti, no por un consultor.", []),
  ],
  "faqs": [
   ("¿Qué diferencia hay entre la mentoría y una sesión de IA 1 a 1?", "La sesión 1 a 1 resuelve una necesidad puntual; la mentoría es un acompañamiento de varias semanas orientado a decisiones de dirección."),

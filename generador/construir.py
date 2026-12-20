@@ -126,9 +126,9 @@ def pie(r):
     prod = "".join('<a href="%sservicios/%s.html">%s</a>' % (r, s[0], e(s[2].split(" ·")[0])) for s in SECCIONES if s[1] in ("software", "producto", "ia"))
     quien = "".join('<a href="%sservicios/%s.html">%s</a>' % (r, s[0], e(s[2])) for s in by_menu("clientes"))
     return """<footer class="pie"><div class="w">
-<div class="pie-top"><div class="pie-marca"><img src="{r}assets/img/logo-horizontal-blanco.svg" alt="Studio Emprende" width="200" height="56"><p>Software, IA y webs para emprender. 100 % online, para toda España.</p></div>
-<div class="pie-cols"><div><b>Productos</b>{prod}</div><div><b>Para quién</b>{quien}</div>
-<div><b>Recursos</b><a href="{r}guias/index.html">Guías para emprender</a><a href="{r}blog/index.html">Blog</a><a href="{r}normativas.html">Normativas</a><a href="{r}sectores.html">Sectores</a><a href="{r}precios.html">Precios</a><a href="{r}mapa-web.html">Mapa de la web</a></div>
+<div class="pie-top"><div class="pie-marca"><img src="{r}assets/img/logo-horizontal-blanco.svg" alt="Studio Emprende" width="200" height="56"><p>Te ayudamos a montar tu negocio, crear tu agencia o llevar tu app o tu software a producción. 100 % online, para toda España.</p></div>
+<div class="pie-cols"><div><b>Qué hacemos</b><a href="{r}monta-tu-negocio.html">Monta tu negocio</a><a href="{r}crea-tu-agencia.html">Crea tu agencia</a><a href="{r}ya-tengo-mi-app.html">Llevamos tu app a producción</a><a href="{r}ya-tengo-mi-software.html">Llevamos tu software a producción</a><a href="{r}servicios/formacion-ia.html">Formación en IA</a><a href="{r}servicios/index.html">Todos los servicios</a></div><div><b>Productos</b>{prod}<a href="{r}servicios/pix/index.html">IA empresarial</a><a href="{r}servicios/webs.html">Webs</a></div><div><b>Para quién</b>{quien}</div>
+<div><b>Recursos</b><a href="{r}guias/index.html">Guías para emprender</a><a href="{r}blog/index.html">Blog</a><a href="{r}temas/index.html">Temas</a><a href="{r}casos/index.html">Casos de éxito</a><a href="{r}normativas.html">Normativas</a><a href="{r}sectores.html">Sectores</a><a href="{r}precios.html">Cuánto cuesta</a><a href="{r}mapa-web.html">Mapa de la web</a></div>
 <div><b>Empresa</b><a href="{r}sobre-nosotros.html">Sobre nosotros</a><a href="{r}partners.html">Hazte partner</a><a href="{r}contacto.html">Contacto</a><a href="{r}contacto.html#diagnostico">Diagnóstico gratis</a></div><div><b>Contacto</b><a href="https://api.whatsapp.com/send/?phone=34601869668&type=phone_number&app_absent=0" target="_blank" rel="noopener">WhatsApp 601 86 96 68</a><a href="mailto:info@studioemprende.com">info@studioemprende.com</a><span style="display:block;margin-top:8px">Calle Betis 3, 41449 Alcolea del Río (Sevilla)</span></div></div></div>
 <div class="pie-base"><span>© 2026 Studio Emprende · INTELIGENCIA SEVILLA SL · NIF B88763818 · Página actualizada el <!--FECHA_ACT--></span><span><a href="{r}aviso-legal.html">Aviso legal</a> · <a href="{r}privacidad.html">Privacidad</a> · <a href="{r}cookies.html">Cookies</a> · <a href="#" data-abrir-cookies>Configurar cookies</a></span></div>
 </div></footer>
@@ -297,8 +297,12 @@ def _bloque_intencion(u):
     return ('<section class="sec" style="padding-top:0"><div class="w"><div class="tarjeta"><h2 class="h3" style="margin:0">¿Buscabas otra cosa? Lo mismo, con otro enfoque</h2>'
             '<ul class="lista lista-enl" style="margin-top:6px">%s</ul></div></div></section>' % li)
 
+# Páginas retiradas: no se generan y su dirección antigua lleva (301) a la que las sustituye
+RETIRADAS = {"servicios/autonomos/packs-con-precio-cerrado.html": "precios",
+             "servicios/agentes-de-ia/chatbot-para-tu-web-con-la-ia-empresarial.html": "servicios/agentes-de-ia/chatbot-para-tu-web-con-pix"}
 def pagina(ruta, titulo, desc, cuerpo, ld_extra=None, tipo="website", faqs=None, tipo_pagina="WebPage", indexar=True, fecha=None, og=None, extra_pagina=None, css=""):
     global MIGAS
+    if ruta in RETIRADAS: MIGAS = []; return
     _k = _clave(ruta)
     if _k in CS.ENLACES_ENTRANTES:  # enlace al caso de éxito, solo en páginas no indexadas
         _b = CS.bloque_entrante("../" * ruta.count("/"), CS.ENLACES_ENTRANTES[_k]); _i = cuerpo.rfind('<section class="cta">')
@@ -472,7 +476,7 @@ CANON = {"servicios/software-de-gestion/gestion-de-flotas.html": "servicios/soft
          "servicios/software-de-gestion/portal-de-pedidos-b2b.html": "servicios/software-especializado/portal-de-pedidos-b2b.html",
          "servicios/erp-para-pymes/cuadro-de-mando-en-tiempo-real.html": "servicios/software-de-gestion/cuadro-de-mando-en-tiempo-real.html",
          "servicios/software-de-gestion/integraciones-por-api.html": "servicios/migraciones-e-integraciones/integraciones-por-api.html"}
-FAQ_HOME = [("¿Qué es Studio Emprende?", "Un estudio que monta todo lo digital de un negocio: marca, web con SEO, programa de gestión, automatizaciones e inteligencia artificial, en packs desde 990 €."),
+FAQ_HOME = [("¿Qué es Studio Emprende?", "Un estudio que monta todo lo digital de un negocio: marca, web con SEO, programa de gestión, automatizaciones e inteligencia artificial."),
  ("¿A quién ayudáis?", "A emprendedores, autónomos y pequeñas empresas que empiezan o quieren ordenar su negocio, y a asesores que montan negocios para sus clientes."),
  ("¿Usáis inteligencia artificial en los proyectos?", "Sí, cuando ahorra trabajo de verdad: automatizaciones, asistentes en WhatsApp y nuestra IA empresarial conectada a tu programa de gestión, siempre con tu aprobación en lo importante."),
  ("¿Cómo funciona el diagnóstico gratis?", "Nos cuentas cómo trabajas y te decimos qué digitalizar o automatizar primero y cuánto costaría, sin compromiso."),
@@ -486,8 +490,8 @@ def cta(r):
 <div class="botones"><a class="btn btn-claro" href="{r}contacto.html#diagnostico">Pedir diagnóstico</a><a class="btn btn-borde-claro" href="{r}contacto.html">Hablar con nosotros</a></div></div></section>""".format(r=r)
 
 FAQ = [("¿Cuánto tardáis en tenerlo todo listo?", "Impulso Inicial: de 2 a 3 semanas. Negocio en Marcha: de 3 a 4 semanas. Llave en Mano: unos 2 meses. Los plazos cuentan desde que nos pasas la información necesaria, y te damos una fecha cerrada al empezar."),
-       ("¿Qué incluye la cuota de 40 € al mes?", "El soporte y el mantenimiento de tu programa de gestión."),
-       ("¿Puedo contratar un solo servicio?", "Sí. Con «Arma tu pack» eliges solo lo que necesitas."),
+       ("¿Cuánto cuesta?", "Depende de lo que necesites. Primero hablamos contigo y después recibes por escrito qué incluye y cuánto cuesta."),
+       ("¿Puedo contratar un solo servicio?", "Sí. Eliges solo lo que necesitas."),
        ("¿Trabajáis con negocios de cualquier provincia?", "Sí. Somos 100 % online y trabajamos con autónomos, pymes y empresas de toda España."),
        ("¿Podéis importar mis datos de Excel u otro programa?", "Sí, la migración está incluida al implantar el programa de gestión.")]
 
@@ -631,7 +635,7 @@ for slug, menu, titulo, intro, bloques in SECCIONES:
     if slug in ("agentes-de-ia", "whatsapp-ia", "automatizacion-y-datos", "software-de-gestion", "erp-para-pymes"):
         html += '<section class="sec sec-suave"><div class="w"><div class="cab"><p class="kicker">Nuestro agente de IA</p><h2>Conoce la IA empresarial, la IA que trabaja dentro de tu empresa</h2></div><p class="lead" style="max-width:760px">La IA empresarial se conecta a tus datos y herramientas, atiende por web, WhatsApp, correo y voz y completa procesos con aprobación humana.%s</div></div></section>' % (('</p><div class="botones" style="margin-top:20px"><a class="btn btn-p" href="pix/index.html">Descubrir IA empresarial</a><a class="btn btn-s" href="pix/implantacion-y-precios.html">Cómo se implanta la IA empresarial</a>'))
     if slug == "formacion-ia":
-        pagina("servicios/formacion-ia.html", "Formación en IA para empresas y equipos · Studio Emprende", "Formación en IA práctica para tu equipo: casos reales de cada área, normas de uso y seguimiento. Online o presencial, con Jordan García.", html + cta("../"), faqs=FORM.HUB_FAQS, ld_extra=[FORM.curso_hub(), FORM.JORDAN])
+        pagina("servicios/formacion-ia.html", "Formación en IA para empresas y equipos · Studio Emprende", "Formación en IA práctica para tu equipo: casos reales de cada área, normas de uso y seguimiento. Online o presencial, con el equipo de Studio Emprende.", html + cta("../"), faqs=FORM.HUB_FAQS, ld_extra=[FORM.curso_hub()])
     else:
         _pf = PER.F.get(slug)
         if _pf:
@@ -671,11 +675,11 @@ for slug, menu, titulo, intro, bloques in SECCIONES:
             pagina("servicios/%s/%s.html" % (slug, fs), "%s · %s · Studio Emprende" % (it, titulo), ("%s: %s" % (it, intro))[:155], html + cta("../../"), indexar=("servicios/%s/%s.html" % (slug, fs)) in CANON)
 
 _ses = FORM.sesion_html(migas("../../", ("Servicios", "../index.html"), ("Formación en IA", "../formacion-ia.html"), ("Sesión de IA 1 a 1", None)), _faq_html(FORM.SESION_FAQS), "../../")
-pagina("servicios/formacion-ia/%s.html" % FORM.SESION_SLUG, FORM.SESION_TITULO, FORM.SESION_META, _ses + cta("../../"), faqs=FORM.SESION_FAQS, ld_extra=[FORM.curso_sesion(), FORM.JORDAN])
+pagina("servicios/formacion-ia/%s.html" % FORM.SESION_SLUG, FORM.SESION_TITULO, FORM.SESION_META, _ses + cta("../../"), faqs=FORM.SESION_FAQS, ld_extra=[FORM.curso_sesion()])
 
 for _c in CE.CURSOS:
     _m = migas("../../", ("Servicios", "../index.html"), ("Formación en IA", "../formacion-ia.html"), (_c["titulo"], None))
-    _ld = [FORM.JORDAN] + ([CE.curso_ld(_c, FORM.JORDAN["@id"])] if _c["curso"] else [])
+    _ld = [] + ([CE.curso_ld(_c, FORM.JORDAN["@id"])] if _c["curso"] else [])
     pagina("servicios/formacion-ia/%s.html" % _c["slug"], _c["titulo"] + " · Studio Emprende", _c["meta"], CE.html(_c, _m, _faq_html(_c["faqs"]), FORM.tarjeta_formador("../../")) + cta("../../"), faqs=_c["faqs"], ld_extra=_ld, fecha=CE.FECHA)
 
 # ---------- IA empresarial (agente de IA empresarial) ----------
@@ -746,9 +750,16 @@ for n, pr, d, dest in PACKS:
             {"@type": "UnitPriceSpecification", "price": "40", "priceCurrency": "EUR", "valueAddedTaxIncluded": False, "unitCode": "MON", "referenceQuantity": {"@type": "QuantitativeValue", "value": 1, "unitCode": "MON"}, "name": "Soporte y mantenimiento"}]})
     _offers.append(of)
 _cat = {"@type": "OfferCatalog", "@id": DOM + "/precios#packs", "name": "Precios y packs", "url": DOM + "/precios", "itemListElement": _offers}
-pagina("precios.html", "Precios y packs de software, IA y webs · Studio Emprende", "Packs para empezar desde 990 € más 40 €/mes de soporte, o arma tu propio pack con solo lo que necesitas.",
-       '<section class="page-hero"><div class="w">%s<h1>Precios y packs</h1><p class="lead">Pago único por el pack y una cuota de 40 € al mes de soporte y mantenimiento. Precios sin IVA, vigentes desde octubre de 2026.</p><p class="mut" style="font-size:14px;margin-top:10px">Última revisión de precios: <time datetime="2026-10-20">20 de octubre de 2026</time>.</p></div></section>%s<section class="sec"><div class="w"><h2 style="margin-bottom:24px">Packs para empezar</h2>%s</div></section>%s<section class="sec sec-suave"><div class="w"><div class="cab"><h2>Preguntas frecuentes</h2></div>%s</div></section>%s'
-       % (migas("", ("Precios", None)), PER.PRECIOS, packs(""), packs_detalle() + FORM.banda_precios(), faq(), cta("")), ld_extra=_cat, extra_pagina={"mainEntity": {"@id": DOM + "/precios#packs"}})
+# El cuerpo definitivo de /precios está en rediseno/tanda1.py
+pagina("precios.html", "Cuánto cuesta y de qué depende · Studio Emprende", "De qué depende el precio de montar tu negocio, crear tu agencia o llevar tu app o tu software a producción, y cómo recibes la propuesta por escrito.",
+       '<section class="page-hero"><div class="w">%s<h1>Cuánto cuesta y de qué depende</h1></div></section><section class="sec"><div class="w">%s</div></section>%s' % (migas("", ("Precios", None)), faq(), cta("")))
+# Páginas principales nuevas: aquí solo va la ficha (título, descripción, mapa del sitio); el contenido está en rediseno/maqueta
+NUEVAS = [("monta-tu-negocio", "Monta tu negocio con el apoyo de un equipo", "Estudiamos tu idea y te ayudamos a montar tu negocio: te enseñamos a hacerlo o lo montamos por ti, para que consigas clientes y lo controles de un vistazo."),
+ ("crea-tu-agencia", "Crea tu agencia de IA y software a medida", "Aprende a montar tu agencia de automatización, IA y software a medida para empresas, con la plataforma incluida y sin saber programar."),
+ ("ya-tengo-mi-app", "Llevamos tu app a producción", "¿Ya tienes tu aplicación hecha? La revisamos y la preparamos para que la usen tus clientes: servidor, pagos, seguridad y publicación en las tiendas."),
+ ("ya-tengo-mi-software", "Llevamos tu software a producción", "¿Ya tienes tu programa hecho? Lo revisamos y lo preparamos para venderlo: servidor, datos separados por empresa, permisos, conexiones y copias.")]
+for _s, _t, _d in NUEVAS:
+    pagina(_s + ".html", _t + " · Studio Emprende", _d, '<section class="page-hero"><div class="w">%s<h1>%s</h1></div></section>%s' % (migas("", (_t, None)), _t, faq()))
 
 # ---------- NORMATIVAS ----------
 REV_FECHA = "2026-10-12"
@@ -929,7 +940,7 @@ for slug, grupo, titulo, meta, h1, resumen, secciones, faqs, servs, blogs, rel i
     pagina("guias/%s.html" % slug, titulo, meta, html + cta("../"), ld_extra=art, tipo="article", faqs=faqs, extra_pagina={"mainEntity": {"@id": "%s/guias/%s#article" % (DOM, slug)}})
 
 # ---------- MAPA ----------
-grupos = [("Principal", [("Inicio", "index.html"), ("Servicios", "servicios/index.html"), ("Precios y packs", "precios.html"), ("Sectores", "sectores.html"), ("Normativas", "normativas.html"), ("Sobre nosotros", "sobre-nosotros.html"), ("Programa de partners", "partners.html"), ("Política editorial", "politica-editorial.html"), ("Contacto y diagnóstico", "contacto.html")])]
+grupos = [("Principal", [("Inicio", "index.html"), ("Monta tu negocio", "monta-tu-negocio.html"), ("Crea tu agencia", "crea-tu-agencia.html"), ("Llevamos tu app a producción", "ya-tengo-mi-app.html"), ("Llevamos tu software a producción", "ya-tengo-mi-software.html"), ("Servicios", "servicios/index.html"), ("Cuánto cuesta", "precios.html"), ("Sectores", "sectores.html"), ("Normativas", "normativas.html"), ("Sobre nosotros", "sobre-nosotros.html"), ("Programa de partners", "partners.html"), ("Política editorial", "politica-editorial.html"), ("Contacto y diagnóstico", "contacto.html")])]
 for k, n in MENU:
     grupos.append((n, [(s[2], "servicios/%s.html" % s[0]) for s in by_menu(k)]))
 grupos.append(("Guías para emprender", [("Todas las guías", "guias/index.html")] + [(g[4], "guias/%s.html" % g[0]) for g in GUIAS]))
@@ -982,8 +993,16 @@ _FP = os.path.join(AQUI, "fechas.json")
 try: _FECH = _json.load(open(_FP))
 except Exception: _FECH = {}
 LASTMOD = {}
+# El diseño se aplica después (rediseno/aplicar.py): su huella cuenta para la fecha, porque cambia todas las páginas
+_RED = os.path.join(AQUI, "rediseno"); _hd = _hl.sha1()
+for _d, _ds, _fs in sorted(os.walk(_RED)):
+    _ds.sort()
+    if "__pycache__" in _d: continue
+    for _f in sorted(_fs):
+        if not _f.endswith(".pyc") and _f != ".DS_Store": _hd.update(_f.encode() + open(os.path.join(_d, _f), "rb").read())
+_hd = _hd.digest()
 for p in PAGS:
-    h = _hl.sha1(open(os.path.join(OUT, p), "rb").read()).hexdigest()
+    h = _hl.sha1(open(os.path.join(OUT, p), "rb").read() + _hd).hexdigest()
     if _FECH.get(p, [None])[0] != h: _FECH[p] = [h, _dt.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%S")]
     if len(_FECH[p][1]) == 10: _FECH[p][1] += "T12:00:00"
     LASTMOD[p] = _FECH[p][1][:10]
@@ -1029,22 +1048,22 @@ open(OUT + "/%s.txt" % INDEXNOW, "w").write(INDEXNOW)
 open(OUT + "/indexnow-urls.txt", "w").write("".join("%s/%s\n" % (DOM, p.replace("index.html", "")) for p in PAGS if p not in NOINDEX and p not in CANON))
 bots = ["Googlebot", "Bingbot", "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User", "Google-Extended", "Applebot-Extended", "CCBot", "Meta-ExternalAgent"]
 open(OUT + "/robots.txt", "w").write("".join("User-agent: %s\nAllow: /\n\n" % b for b in bots) + "User-agent: *\nAllow: /\nDisallow: /registro-consentimientos.php\nDisallow: /consentimiento.php\nDisallow: /descargas/\n\n# Indice y sitemaps por tipo\nSitemap: %s/sitemap.xml\n" % DOM + "".join("Sitemap: %s/%s\n" % (DOM, s) for s in SMS) + "\n# Resumen para IA: %s/llms.txt · %s/llms-full.txt\n" % (DOM, DOM))
-llms = "# Studio Emprende\n\n> %s\n\n## Empresa\n- Nombre comercial: Studio Emprende\n- Titular: INTELIGENCIA SEVILLA SL (NIF B88763818)\n- Domicilio social: Calle Betis 3, 41449 Alcolea del Río (Sevilla), España\n- Contacto: info@studioemprende.com · WhatsApp +34 601 86 96 68\n- Ámbito: 100 %% online, toda España\n\n## Precios\n" % ORG["description"] + "".join("- %s: %s%s. %s\n" % (n, p, "" if p == "A medida" else " + 40 €/mes de soporte (sin IVA)", d) for n, p, d, x in PACKS) + "\n## Servicios\n"
+llms = "# Studio Emprende\n\n> %s\n\n## Empresa\n- Nombre comercial: Studio Emprende\n- Titular: INTELIGENCIA SEVILLA SL (NIF B88763818)\n- Domicilio social: Calle Betis 3, 41449 Alcolea del Río (Sevilla), España\n- Contacto: info@studioemprende.com · WhatsApp +34 601 86 96 68\n- Ámbito: 100 %% online, toda España\n\n## Qué hacemos\n" % ORG["description"] + "".join("- [%s](%s/%s.html): %s\n" % (a, DOM, s, d) for s, a, d in NUEVAS) + "\n## Precios\nEl precio depende de lo que necesites y se entrega por escrito antes de empezar.\n\n## Servicios\n"
 llms += "".join("- [%s](%s/servicios/%s.html): %s\n" % (s[2], DOM, s[0], " ".join(s[3].split())) for s in SECCIONES)
 llms += "\n## IA empresarial\n- [IA empresarial](%s/servicios/pix/): %s\n" % (DOM, PIX_HUB["resumen"]) + "".join("- [%s](%s/servicios/pix/%s.html): %s\n" % (x["nav"], DOM, x["slug"], x["resumen"]) for x in PIX_PAGINAS)
 llms += "\n## Guías para emprender\n" + "".join("- [%s](%s/guias/%s.html): %s\n" % (g[4], DOM, g[0], g[5].split(". ")[0] + ".") for g in GUIAS)
 llms += "\n## Casos de éxito\n- [Caso ContrataLux: marca, web, SEO, redes y CRM a medida](%s/casos/contratalux)\n" % DOM
-llms += "\n## Páginas clave\n- [Precios y packs](%s/precios.html)\n- [Normativas 2026-2027](%s/normativas.html)\n- [Sectores](%s/sectores.html)\n- [Programa de partners](%s/partners.html)\n- [Contacto](%s/contacto.html)\n\n## Blog\n" % (DOM, DOM, DOM, DOM, DOM)
+llms += "\n## Páginas clave\n- [Cuánto cuesta y de qué depende](%s/precios.html)\n- [Normativas 2026-2027](%s/normativas.html)\n- [Sectores](%s/sectores.html)\n- [Programa de partners](%s/partners.html)\n- [Contacto](%s/contacto.html)\n\n## Blog\n" % (DOM, DOM, DOM, DOM, DOM)
 llms += "".join("- [%s](%s/blog/%s.html): %s\n" % (a[1], DOM, a[0], a[2]) for a in ARTICULOS + BN.ARTICULOS)
 llms += "\n## Optional\n- [Todas las funciones, página a página](%s/llms-full.txt)\n- [Mapa de la web](%s/mapa-web.html)\n- [Sitemap](%s/sitemap.xml)\n" % (DOM, DOM, DOM)
 open(OUT + "/llms.txt", "w").write(llms)
 full = "# Studio Emprende — contenido completo\n\n> %s\n\nAtendemos 100 %% online en toda España. Contacto y diagnóstico gratis: %s/contacto.html\n" % (ORG["description"], DOM)
-full += "\n## Packs y precios\n" + "".join("- %s: %s. %s\n" % (n, p, d) for n, p, d, _ in PACKS)
+full += "\n## Qué hacemos\n" + "".join("- [%s](%s/%s.html): %s\n" % (a, DOM, s, d) for s, a, d in NUEVAS)
 for slug, menu, titulo, intro, bloques in SECCIONES:
     full += "\n## %s\nURL: %s/servicios/%s.html\n%s\n" % (titulo, DOM, slug, " ".join(intro.split()))
     for b, items in bloques:
-        _ok = [i for i in items if "servicios/%s/%s.html" % (slug, slugify(i)) not in NOINDEX and "servicios/%s/%s.html" % (slug, slugify(i)) not in CANON]
-        full += "\n### %s\n" % b + "".join("- [%s](%s/servicios/%s/%s.html)\n" % (i, DOM, slug, slugify(i)) for i in _ok) + ("".join("- %s\n" % i for i in items if i not in _ok))
+        _ok = [i for i in items if "servicios/%s/%s.html" % (slug, slugify(i)) not in NOINDEX and "servicios/%s/%s.html" % (slug, slugify(i)) not in RETIRADAS and "servicios/%s/%s.html" % (slug, slugify(i)) not in CANON]
+        full += "\n### %s\n" % b + "".join("- [%s](%s/servicios/%s/%s.html)\n" % (i, DOM, slug, slugify(i)) for i in _ok) + ("".join("- %s\n" % i for i in items if i not in _ok and "servicios/%s/%s.html" % (slug, slugify(i)) not in RETIRADAS))
 for g in GUIAS:
     full += "\n## %s\nURL: %s/guias/%s.html\n%s\n" % (g[4], DOM, g[0], g[5]) + "".join("**%s**\n%s\n\n" % (q, a) for q, a in g[7])
 full += "\n## Normativas\n" + "".join("- %s (%s): %s\n" % (a, b, c) for a, b, c, d in NORMATIVAS)
@@ -1105,6 +1124,8 @@ RewriteEngine On
 # URL antigua de la web multidioma
 RewriteRule ^servicios/webs/webs-multidioma-para-espana-y-latinoamerica(\\.html)?/?$ https://studioemprende.com/servicios/webs/webs-multidioma-para-espana-y-exportacion [R=301,L]
 
+# Páginas retiradas
+""" + "".join("RewriteRule ^%s(\\.html)?/?$ https://studioemprende.com/%s [R=301,L]\n" % (_o[:-5], _n) for _o, _n in RETIRADAS.items()) + """
 # Sitemaps antiguos (hoy hay uno por familia de servicio): al indice
 RewriteRule ^sitemap-(funciones|servicios)\\.xml$ https://studioemprende.com/sitemap.xml [R=301,L]
 
@@ -1160,9 +1181,9 @@ ExpiresByType image/jpeg "access plus 1 year"
 ExpiresByType image/webp "access plus 1 year"
 </IfModule>
 
-# Vídeos de demostración: son apoyo de la página, no se indexan como vídeo
+# Vídeos de demostración y guías en PDF: son apoyo de la página, no se indexan
 <IfModule mod_headers.c>
-<FilesMatch "\\.(mp4|webm)$">
+<FilesMatch "\\.(mp4|webm|pdf)$">
 Header set X-Robots-Tag "noindex"
 </FilesMatch>
 </IfModule>
@@ -1180,6 +1201,10 @@ open(OUT + "/.htaccess", "w").write(_ht)
 # Nota: no se cambia la fecha de los archivos (os.utime): el despliegue usa --only-newer
 # y fechas antiguas impedian que se subieran las paginas modificadas.
 
+# ---------- DISEÑO ----------
+# Viste todas las páginas con el diseño nuevo. Si algo falla, se detiene aquí y no se publica nada.
+import subprocess as _sp, sys as _sys
+_sp.run([_sys.executable, os.path.join(_RED, "aplicar.py"), OUT], check=True)
 # Last-Modified real: cada pagina conserva la fecha y hora en que cambio de verdad (fechas.json).
 # El despliegue compara tamano y fecha, asi que solo se suben las paginas modificadas.
 import calendar as _cal, time as _time

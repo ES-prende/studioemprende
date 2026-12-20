@@ -4,11 +4,11 @@
 
 Atendemos 100 % online en toda España. Contacto y diagnóstico gratis: https://studioemprende.com/contacto
 
-## Packs y precios
-- Impulso Inicial: 990 €. Identidad visual, web One Page, Google Business, redes y una sesión de coaching. Listo en 2-3 semanas.
-- Negocio en Marcha: 1.790 €. Web completa con blog, SEO, programa de gestión básico y automatizaciones. Listo en 3-4 semanas.
-- Llave en Mano: 3.690 €. Branding completo, web premium, embudo de ventas, gestión avanzada y dos meses de acompañamiento. Listo en unos 2 meses.
-- Arma tu pack: A medida. Elige solo los servicios que necesitas y te damos precio.
+## Qué hacemos
+- [Monta tu negocio con el apoyo de un equipo](https://studioemprende.com/monta-tu-negocio): Estudiamos tu idea y te ayudamos a montar tu negocio: te enseñamos a hacerlo o lo montamos por ti, para que consigas clientes y lo controles de un vistazo.
+- [Crea tu agencia de IA y software a medida](https://studioemprende.com/crea-tu-agencia): Aprende a montar tu agencia de automatización, IA y software a medida para empresas, con la plataforma incluida y sin saber programar.
+- [Llevamos tu app a producción](https://studioemprende.com/ya-tengo-mi-app): ¿Ya tienes tu aplicación hecha? La revisamos y la preparamos para que la usen tus clientes: servidor, pagos, seguridad y publicación en las tiendas.
+- [Llevamos tu software a producción](https://studioemprende.com/ya-tengo-mi-software): ¿Ya tienes tu programa hecho? Lo revisamos y lo preparamos para venderlo: servidor, datos separados por empresa, permisos, conexiones y copias.
 
 ## Software de gestión modular a medida
 URL: https://studioemprende.com/servicios/software-de-gestion/
@@ -427,7 +427,6 @@ Todo lo que necesitas para empezar con buen pie y presencia profesional.
 ### Servicios
 - [Kit de arranque: web, Google Business y facturación](https://studioemprende.com/servicios/autonomos/kit-de-arranque-web-google-business-y-facturacion)
 - [Automatización del día a día](https://studioemprende.com/servicios/autonomos/automatizacion-del-dia-a-dia)
-- [Packs con precio cerrado](https://studioemprende.com/servicios/autonomos/packs-con-precio-cerrado)
 
 ## Pequeñas empresas
 URL: https://studioemprende.com/servicios/pequenas-empresas/
@@ -1171,11 +1170,11 @@ Sí, con un CTO externalizado que dirige el desarrollo hasta tener equipo propio
 **¿Cuánto tardáis en tenerlo todo listo?**
 Impulso Inicial: de 2 a 3 semanas. Negocio en Marcha: de 3 a 4 semanas. Llave en Mano: unos 2 meses. Los plazos cuentan desde que nos pasas la información necesaria, y te damos una fecha cerrada al empezar.
 
-**¿Qué incluye la cuota de 40 € al mes?**
-El soporte y el mantenimiento de tu programa de gestión.
+**¿Cuánto cuesta?**
+Depende de lo que necesites. Primero hablamos contigo y después recibes por escrito qué incluye y cuánto cuesta.
 
 **¿Puedo contratar un solo servicio?**
-Sí. Con «Arma tu pack» eliges solo lo que necesitas.
+Sí. Eliges solo lo que necesitas.
 
 **¿Trabajáis con negocios de cualquier provincia?**
 Sí. Somos 100 % online y trabajamos con autónomos, pymes y empresas de toda España.

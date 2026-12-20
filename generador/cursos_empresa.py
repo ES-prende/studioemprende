@@ -42,7 +42,7 @@ CURSOS = [
   ("¿Qué es la formación in company?", "Es la formación que se imparte para una sola empresa, adaptada a su actividad y a su equipo, en lugar de un curso abierto con alumnos de empresas distintas."),
   ("¿Cuánto cuesta un curso a medida?", "Depende del número de personas, de puestos y de horas. Tras el análisis de la operativa te damos un presupuesto cerrado, sin sorpresas."),
   ("¿Se puede bonificar con FUNDAE?", "Sí, con el crédito de formación de la empresa, si se comunica antes de empezar y se justifica la asistencia. Lo explicamos paso a paso en nuestro artículo sobre formación bonificada."),
-  ("¿Quién lo imparte?", "Jordan García, formador de Studio Emprende, con el apoyo del equipo técnico cuando el curso toca un programa que hemos implantado nosotros."),
+  ("¿Quién lo imparte?", "El equipo de formación de Studio Emprende, con el apoyo del equipo técnico cuando el curso toca un programa que hemos implantado nosotros."),
  ],
  "rel": [("formacion-de-empleados-en-un-programa-nuevo.html", "Formación de empleados en un programa nuevo"), ("plan-de-formacion-para-nuevos-empleados.html", "Plan de formación para nuevos empleados"), ("curso-de-excel-para-empresas.html", "Curso de Excel para empresas"), ("../../blog/plan-de-formacion-para-empresas.html", "Cómo hacer el plan de formación anual"), ("../../blog/formacion-bonificada-para-empresas-fundae.html", "Formación bonificada con FUNDAE")],
  "curso": True,

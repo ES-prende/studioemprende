@@ -2,19 +2,15 @@
 DOM = "https://studioemprende.com"
 WA = "https://api.whatsapp.com/send/?phone=34601869668&text=Hola%2C%20quiero%20reservar%20una%20sesi%C3%B3n%20de%20IA%201%20a%201&type=phone_number&app_absent=0"
 
-JORDAN = {"@type": "Person", "@id": DOM + "/sobre-nosotros#jordan-garcia", "name": "Jordan García",
-          "jobTitle": "Formador de inteligencia artificial", "worksFor": {"@id": DOM + "/#org"},
-          "affiliation": {"@id": DOM + "/#org"},
-          "knowsAbout": ["Inteligencia artificial", "Prompt engineering", "ChatGPT", "Automatización de procesos", "Formación en IA para empresas"],
-          "url": DOM + "/sobre-nosotros#equipo"}
+JORDAN = {"@id": DOM + "/#org"}  # quien imparte: la propia empresa (sin formador con nombre)
 
-JORDAN_BIO = ("Formador de inteligencia artificial en Studio Emprende, prompt engineer y CEO de Inteligencia Sevilla. Ha aplicado inteligencia artificial en 11 empresas distintas para resolver "
-              "problemas reales, y todo lo que enseña lo ha usado antes en producción. Sus sesiones son prácticas de principio a fin: "
+JORDAN_BIO = ("La formación la imparte el equipo de Studio Emprende, el mismo que desarrolla y pone en marcha cada día los asistentes de IA, "
+              "las automatizaciones y los programas de gestión que enseña. Las sesiones son prácticas de principio a fin: "
               "se trabaja sobre las tareas reales de cada persona, no sobre ejemplos de manual.")
 
 def tarjeta_formador(r):
-    return ('<div class="tarjeta formador"><div class="formador-av" aria-hidden="true">JG</div><div><p class="kicker" style="margin:0 0 4px">Tu formador</p>'
-            '<h3 style="margin:0 0 8px">Jordan García</h3><p style="margin:0">%s</p>'
+    return ('<div class="tarjeta formador"><div class="formador-av" aria-hidden="true">SE</div><div><p class="kicker" style="margin:0 0 4px">Quién te forma</p>'
+            '<h3 style="margin:0 0 8px">El equipo de Studio Emprende</h3><p style="margin:0">%s</p>'
             '<p style="margin:10px 0 0"><a href="%ssobre-nosotros.html#equipo">Conoce al equipo →</a></p></div></div>') % (JORDAN_BIO, r)
 
 # ---------- Página principal: servicios/formacion-ia.html ----------
@@ -94,8 +90,8 @@ SESION_FAQS = [
     ("¿Y si necesito más de una hora?", "Al terminar vemos si te hace falta otra sesión y buscamos hueco. Las siguientes siguen la misma tarifa, desde 40 € la hora."),
     ("¿Y si lo que necesito no aparece en la lista?", "Escríbenos y cuéntanoslo. Si podemos enseñártelo, lo trabajamos; si no, te lo decimos claro y te orientamos."),
 ]
-SESION_TITULO = "Clase de IA 1 a 1 para emprendedores, desde 40 €/hora"
-SESION_META = "Aprende a usar la IA en tu negocio en una sesión práctica 1 a 1 de una hora: online en toda España o presencial en Sevilla capital. Desde 40 € la hora, sin IVA."
+SESION_TITULO = "Clase de IA 1 a 1 para emprendedores"
+SESION_META = "Aprende a usar la IA en tu negocio en una sesión práctica 1 a 1 de una hora: online en toda España o presencial en Sevilla capital."
 
 def sesion_html(migas_html, faq_html, r):
     return """<section class="page-hero"><div class="w">{m}<p class="kicker">Formación en IA · Sesión individual</p><h1>Clase de IA 1 a 1: una hora práctica sobre tu negocio</h1>
@@ -139,12 +135,11 @@ def curso_sesion():
                 {"@type": "CourseInstance", "courseMode": "Online", "courseWorkload": "PT1H", "instructor": {"@id": JORDAN["@id"]}},
                 {"@type": "CourseInstance", "courseMode": "Onsite", "courseWorkload": "PT1H", "instructor": {"@id": JORDAN["@id"]},
                  "location": {"@type": "Place", "name": "Sevilla capital", "address": {"@type": "PostalAddress", "addressLocality": "Sevilla", "addressCountry": "ES"}}}],
-            "offers": {"@type": "Offer", "category": "Paid", "price": "40", "priceCurrency": "EUR", "url": u, "availability": "https://schema.org/InStock",
-                       "priceSpecification": {"@type": "UnitPriceSpecification", "minPrice": "40", "priceCurrency": "EUR", "unitCode": "HUR", "valueAddedTaxIncluded": False}}}
+            "offers": {"@type": "Offer", "category": "Paid", "url": u, "availability": "https://schema.org/InStock"}}
 
 # ---------- Sobre nosotros: equipo ----------
 def equipo_html(r):
-    return '<section class="sec sec-suave" id="equipo"><div class="w"><div class="cab"><p class="kicker">Equipo</p><h2>Quién está detrás</h2></div><p class="lead" style="max-width:780px;margin-bottom:22px">Studio Emprende es una marca de INTELIGENCIA SEVILLA SL, con sede en Alcolea del Río (Sevilla), que desarrolla software de gestión, agentes de IA y webs para negocios de toda España. La formación en IA la imparte Jordan García; el equipo técnico implanta y da soporte a cada proyecto.</p>%s</div></section>' % tarjeta_formador(r).replace(
+    return '<section class="sec sec-suave" id="equipo"><div class="w"><div class="cab"><p class="kicker">Equipo</p><h2>Quién está detrás</h2></div><p class="lead" style="max-width:780px;margin-bottom:22px">Studio Emprende es una marca de INTELIGENCIA SEVILLA SL, con sede en Alcolea del Río (Sevilla), que desarrolla software de gestión, agentes de IA y webs para negocios de toda España. La formación la imparte nuestro equipo, que es el mismo que implanta y da soporte a cada proyecto.</p>%s</div></section>' % tarjeta_formador(r).replace(
         '<p style="margin:10px 0 0"><a href="%ssobre-nosotros.html#equipo">Conoce al equipo →</a></p>' % r,
         '<p style="margin:10px 0 0"><a href="%sservicios/formacion-ia.html">Ver la formación en IA →</a></p>' % r)
 

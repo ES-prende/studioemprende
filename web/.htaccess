@@ -13,6 +13,10 @@ RewriteEngine On
 # URL antigua de la web multidioma
 RewriteRule ^servicios/webs/webs-multidioma-para-espana-y-latinoamerica(\.html)?/?$ https://studioemprende.com/servicios/webs/webs-multidioma-para-espana-y-exportacion [R=301,L]
 
+# Páginas retiradas
+RewriteRule ^servicios/autonomos/packs-con-precio-cerrado(\.html)?/?$ https://studioemprende.com/precios [R=301,L]
+RewriteRule ^servicios/agentes-de-ia/chatbot-para-tu-web-con-la-ia-empresarial(\.html)?/?$ https://studioemprende.com/servicios/agentes-de-ia/chatbot-para-tu-web-con-pix [R=301,L]
+
 # Hubs: variantes antiguas (.html, /index.html, sin barra, http, www) a la URL final con barra, en un solo salto
 RewriteRule ^(casos|temas|blog|guias|servicios|servicios/agentes\-de\-ia|servicios/alojamientos\-y\-domotica|servicios/apps\-moviles|servicios/automatizacion\-y\-datos|servicios/autonomos|servicios/ciberseguridad\-y\-sistemas|servicios/consultoria\-y\-ayudas|servicios/deluxe|servicios/departamento\-tecnologico|servicios/erp\-para\-pymes|servicios/fichador|servicios/formacion\-ia|servicios/grandes\-empresas|servicios/migraciones\-e\-integraciones|servicios/pequenas\-empresas|servicios/pix|servicios/presencia\-digital|servicios/problemas\-sin\-resolver|servicios/relevo\-y\-continuidad|servicios/software\-de\-gestion|servicios/software\-especializado|servicios/startups\-e\-inversores|servicios/webs|servicios/whatsapp\-ia)(\.html|/index\.html)?$ https://studioemprende.com/$1/ [R=301,L]
 RewriteCond %{HTTPS} off [OR]
@@ -75,9 +79,9 @@ ExpiresByType image/jpeg "access plus 1 year"
 ExpiresByType image/webp "access plus 1 year"
 </IfModule>
 
-# Vídeos de demostración: son apoyo de la página, no se indexan como vídeo
+# Vídeos de demostración y guías en PDF: son apoyo de la página, no se indexan
 <IfModule mod_headers.c>
-<FilesMatch "\.(mp4|webm)$">
+<FilesMatch "\.(mp4|webm|pdf)$">
 Header set X-Robots-Tag "noindex"
 </FilesMatch>
 </IfModule>
