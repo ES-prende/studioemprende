@@ -1205,6 +1205,14 @@ open(OUT + "/.htaccess", "w").write(_ht)
 # Viste todas las páginas con el diseño nuevo. Si algo falla, se detiene aquí y no se publica nada.
 import subprocess as _sp, sys as _sys
 _sp.run([_sys.executable, os.path.join(_RED, "aplicar.py"), OUT], check=True)
+# El servidor entrega los .html existentes sin pasar por las redirecciones y el despliegue no borra nada:
+# la página retirada se sustituye por un salto a su página nueva.
+for _o, _n in RETIRADAS.items():
+    if "packs-con-precio" not in _o: continue  # la otra nunca llegó al servidor: su redirección ya funciona
+    _p = os.path.join(OUT, _o); os.makedirs(os.path.dirname(_p), exist_ok=True)
+    _u = "https://studioemprende.com/" + _n
+    with open(_p, "w", encoding="utf-8") as _f:
+        _f.write('<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Página trasladada</title><meta http-equiv="refresh" content="0;url=%s"><link rel="canonical" href="%s"></head><body><p>Esta página se ha trasladado: <a href="%s">sigue aquí</a>.</p></body></html>' % (_u, _u, _u))
 # Last-Modified real: cada pagina conserva la fecha y hora en que cambio de verdad (fechas.json).
 # El despliegue compara tamano y fecha, asi que solo se suben las paginas modificadas.
 import calendar as _cal, time as _time
