@@ -28,7 +28,8 @@ CSS='''
 @keyframes gr-crece{from{stroke-dashoffset:80}}@keyframes gr-pop{from{transform:scale(0)}}@keyframes gr-mece{50%{transform:rotate(-6deg)}}
 @keyframes gr-cae{0%{opacity:0;transform:translateY(-10px)}20%,80%{opacity:1}100%{opacity:0;transform:translateY(40px)}}
 @media (prefers-reduced-motion:reduce){.gr-planta *{animation:none!important}.gr-gota{display:none}}
-main:has(> .capt-f:last-child){margin-bottom:96px}@media (max-width:900px){main:has(> .capt-f:last-child){margin-bottom:64px}}
+.pie-banda{background:#FFFFFF;padding:56px 0}.pie-banda .w{display:flex;flex-wrap:wrap;gap:18px 44px;align-items:center}.pie-banda img{width:170px;height:auto}.pie-banda p{margin:0;max-width:640px;font-size:19px;line-height:1.5;color:var(--tinta)}
+@media (max-width:900px){.pie-banda{padding:40px 0}.pie-banda p{font-size:17px}}
 @media (max-width:1100px){.pie-n .pie-cols{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:900px){.pie-n{padding:48px 0 110px}.pie-n .pie-cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 20px}.pie-n .pie-cols > div:last-child{grid-column:1/-1}.pie-n .pie-cols a{padding:8px 0}}
 .cookies[hidden],.cookies-opc[hidden],.cookies button[hidden]{display:none}
@@ -122,7 +123,10 @@ def todo(D,OUT,R,SUST,TITULOS,falta,SUELTOS):
         pie=pieza(r'<footer class="pie">.*?</footer>').replace('class="pie"','class="pie-n"',1).replace('width="200" height="56"','width="200" height="56" loading="lazy"')
         coo=pieza(r'<div class="cookies" id="cookies".*?</div>\s*</div>\s*<script>.*?</script>'); wa=pieza(r'<a class="wa-flot".*?</a>'); url=re.search(r'href="([^"]+)"',wa).group(1)
         assert 'data-abrir-cookies' in pie and 'se_consent' in coo
-        n,k=re.subn(r'<footer class="pie">.*?</footer>',lambda _:pie,n,flags=re.S); assert k==1,u
+        _m=re.search(r'<div class="pie-marca">(.*?)</div>',pie,re.S); assert _m,u
+        _banda='<div class="pie-banda"><div class="w">'+_m.group(1).replace('logo-horizontal-blanco.svg','logo-horizontal.svg')+'</div></div>\n'
+        pie=pie.replace(_m.group(0),'',1)
+        n,k=re.subn(r'<footer class="pie">.*?</footer>',lambda _:_banda+pie,n,flags=re.S); assert k==1,u
         n=re.sub(r'href="https://wa\.me/34601869668"',lambda _:f'href="{url}" target="_blank" rel="noopener"',n)
         n=re.sub(r'<form class="fc[^"]*" data-captacion.*?</form>',formulario,n,flags=re.S)
         if u=='/': n=n.replace('<header class="heroM"','<header id="contenido" class="heroM"',1)
